@@ -426,7 +426,7 @@ body.side-r .topbar,body.side-l .topbar{margin-bottom:88px}
 <script>
 (function(){
 "use strict";
-var $app=document.getElementById("app");
+var $app=document.getElementById("app"); var APP_V="14";
 var TYPES={phrase:"Phrase clé",idiom:"Idiom",phrasal:"Phrasal verb",expression:"Expression",pro:"Jargon pro",vocab:"Vocabulaire",slang:"Slang"};
 var SITS=[
  {k:"meeting",l:"Conduire une réunion",g:"work"},{k:"feedback",l:"Donner du feedback",g:"work"},{k:"align",l:"Convaincre & décider",g:"work"},
@@ -1284,7 +1284,7 @@ function resetProg(){ var keep=S.prog.settings; S.prog=defaultProg(); S.prog.set
 function ago(t){ var m=Math.round((Date.now()-t)/60000); return m<1?"à l'instant":m<60?"il y a "+m+" min":"il y a "+Math.round(m/60)+" h"; }
 function syncPanel(){ var c=GH.cfg; return el("div",{class:"card stack-s",id:"sync"},el("div",{class:"row"},icon("lock",18),el("h3",{text:"Synchro privée"})),
   el("p",{class:"small "+(GH.state==="err"?"bad-t":"muted"),text:GH.state==="err"?"Erreur : "+GH.err:GH.state==="sync"?"Synchronisation…":(GH.last?"À jour · "+ago(GH.last):"Active")}),
-  el("p",{class:"xs muted",text:"Données : "+c.owner+"/"+c.repo+" (privé)"}),
+  el("p",{class:"xs muted",text:"Données : "+c.owner+"/"+c.repo+" (privé) · version de l'app "+APP_V}),
   el("div",{class:"row"},el("button",{class:"btn sm",type:"button",onclick:function(){ GH.state="sync"; render(); ghPullWords().then(ghPullGuide).catch(function(e){ GH.state="err"; GH.err=ghErrMsg(e); }).then(ghSync).then(render); }},icon("sync",16),"Synchroniser"),
     el("button",{class:"btn sm sec",type:"button",onclick:function(){ GH.cfg.token=""; saveCfg(); GH.state="off"; ["di-words","di-guide"].forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} }); setWords([]); S.guide=null; S.loaded=false; render(); }},"Retirer la clé"))); }
 function viewStats(){ var head=el("div",{class:"stack-s page-head"},el("span",{class:"eyebrow",text:"Tes progrès"}),el("h1",{text:"Progrès"}));
@@ -1568,6 +1568,7 @@ async function boot(){ S.webSpeech=hasWebSpeech(); GH.cfg=ghCfg(); saveCfg(); S.
 boot();
 })();
 </script>
-<script>if("serviceWorker" in navigator&&location.protocol==="https:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:"){var hadSW=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",function(){ if(hadSW&&!window.__diReload){ window.__diReload=true; location.reload(); } });
+addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){ try{ r.update(); }catch(e){} }).catch(function(){});});}</script>
 </body>
 </html>
