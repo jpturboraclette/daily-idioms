@@ -1,0 +1,17 @@
+{
+  "name": "Daily Idioms",
+  "short_name": "Idioms",
+  "description": "Ton anglais pro : cinq expressions par jour, des fiches à lire par situation.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0A0B10",
+  "theme_color": "#0A0B10",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
