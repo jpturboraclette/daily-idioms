@@ -880,9 +880,11 @@ function sitSelect(id,value,onchange,allLabel,countFn){ if(countFn===undefined) 
     Object.keys(SIT_GROUPS).map(function(g){ var opts=SITS.filter(function(x){ return x.g===g&&(!countFn||x.k===value||countFn(x.k)>0); }); if(!opts.length) return null;
       return el("optgroup",{label:SIT_GROUPS[g]},opts.map(function(x){ return el("option",{value:x.k},x.l+(countFn?" · "+countFn(x.k):"")); })); }));
   s.value=value||""; return s; }
+function editBtn(id){ return el("button",{class:"iconbtn",type:"button","data-edit":id,"aria-label":"Modifier ce mot",title:"Modifier",onclick:function(e){ e.stopPropagation(); openSheet("edit",{id:id}); }},icon("edit",16)); }
 function wordCard(w){ var reg=REG[w.register]; var ex=exampleOf(w); var ph=w.type==="phrase";
   return el("div",{class:"card stack word"},
-    el("div",{class:"row between"},el("div",{class:"row"},el("span",{class:"chip moon",text:TYPES[w.type]||"Mot"}),reg?el("span",{class:"chip",text:reg.short}):null,el("span",{class:"chip",text:sitLabel(sitsOf(w)[0])})),sayBtn(w.term)),
+    el("div",{class:"row between"},el("div",{class:"row"},el("span",{class:"chip moon",text:TYPES[w.type]||"Mot"}),reg?el("span",{class:"chip",text:reg.short}):null,el("span",{class:"chip",text:sitLabel(sitsOf(w)[0])})),
+      el("div",{class:"row nowrap",style:"gap:6px"},editBtn(w.id),sayBtn(w.term))),
     el("div",{class:"bigterm"+(ph?" phrase":""),text:w.term}),
     el("div",{class:"stack-s"},el("p",{class:"prompt-fr",text:w.meaning}),w.definition?el("p",{class:"muted",text:w.definition}):null),
     ex?el("div",{class:"ex-row"},el("p",{class:"example"},highlight(ex,blankOf(w))),sayBtn(ex,"")):null,
@@ -1064,7 +1066,10 @@ async function saveWords(ws){ var have=new Set(S.words.map(function(w){ return w
   if(!ghOn()){ toast("Connecte ta clé d'abord"); return false; }
   try{ await ghWordsOp(function(list){ var have2=new Set(list.map(function(w){ return String(w.term).toLowerCase(); })); ws.forEach(function(w,i){ if(!have2.has(w.term.toLowerCase())) list.push(Object.assign({id:slug(w.term),added:now+i,rev:1},w)); }); return list; },"Ajout : "+ws.map(function(w){ return w.term; }).slice(0,5).join(", "));
     toast(plural(ws.length,"mot ajouté","mots ajoutés")); rerender(); return true; }catch(e){ toast("Ajout impossible : "+ghErrMsg(e)); return false; } }
-async function updateWord(w,data){ try{ await ghWordsOp(function(list){ return list.map(function(x){ return x.id===w.id?Object.assign({id:w.id},x,data,{edited:true}):x; }); },"Modification : "+(data.term||w.term)); S.list.edit=null; render(); toast("Enregistré"); }catch(e){ toast("Enregistrement impossible : "+ghErrMsg(e)); } }
+async function updateWord(w,data){ var OPT=["register","blank","scene","note","definition"];
+  try{ await ghWordsOp(function(list){ return list.map(function(x){ if(x.id!==w.id) return x; var o=Object.assign({id:w.id},x,data,{edited:true});
+        OPT.forEach(function(k){ if(!data[k]) delete o[k]; }); var old=sitsOf(x); o.sit=uniq((data.sit||[]).concat(old.filter(function(k){ return (data.sit||[]).indexOf(k)<0&&old.indexOf(data.sit&&data.sit[0])>=0; }))); return o; }); },"Modification : "+(data.term||w.term));
+    S.list.edit=null; render(); toast("Enregistré"); return true; }catch(e){ toast("Enregistrement impossible : "+ghErrMsg(e)); return false; } }
 async function delWord(w){ S.list.confirmDel=null; S.list.open=null; delete S.prog.cards[w.id]; saveProg();
   try{ await ghWordsOp(function(list){ return list.filter(function(x){ return x.id!==w.id; }); },"Suppression : "+w.term); render(); toast("Supprimé"); }catch(e){ toast("Suppression impossible : "+ghErrMsg(e)); } }
 function markKnown(id){ var c=sched(card(id)?clone(card(id)):{},"easy",today()); if(c.ivl<21){ c.ivl=21; c.due=addDays(today(),21); c.box=boxOf(21); } S.prog.cards[id]=c; saveProg(true); toast("Marquée comme maîtrisée"); render(); }
@@ -1072,25 +1077,25 @@ function relearn(id){ var c=card(id); if(!c) return; S.prog.cards[id]=sched(clon
 function field(label,input){ return el("label",{class:"field"},el("span",{text:label}),input); }
 function selectEl(name,opts,val,id){ var s=el("select",{class:"select",name:name,id:"f-"+name+"-"+id},opts.map(function(o){ return el("option",{value:o[0]},o[1]); })); s.value=val; return s; }
 function sitOptions(){ return SITS.map(function(x){ return [x.k,x.l]; }); }
-function wordForm(w,inSheet){ var isNew=!w; w=w||{}; var sid=w.id||"new"; var defSit=(w.sit&&w.sit[0])||S.prog.settings.sit||"daily";
+function wordForm(w,inSheet){ var isNew=!w; w=w||{}; var sid=w.id||"new"; var defSit=isNew?(S.prog.settings.sit||"daily"):sitsOf(w)[0];
   var f=el("form",{class:"stack",onsubmit:async function(e){ e.preventDefault(); var fd=new FormData(f); function g(k){ return String(fd.get(k)||"").trim(); }
       var ty=g("type")||"expression"; var data={term:g("term"),meaning:g("meaning"),type:ty,sit:[g("sit")||"daily"],register:g("register"),definition:g("definition"),example:g("example")||(ty==="phrase"?g("term"):""),blank:g("blank"),scene:g("scene"),note:g("note")};
       if(!data.term||!data.meaning){ toast("Il faut au moins l'expression et son sens"); return; }
       if(data.blank&&data.example&&data.example.indexOf(data.blank)<0){ toast("La partie à masquer doit apparaître telle quelle dans l'exemple"); return; }
       ["register","blank","scene","note","definition"].forEach(function(k){ if(!data[k]) delete data[k]; });
       var btn=f.querySelector("button[type=submit]"); btn.disabled=true;
-      if(isNew){ var ok=await saveWords([data]); btn.disabled=false; if(ok){ if(inSheet) closeSheet(); else f.reset(); } } else { await updateWord(w,data); btn.disabled=false; } }},
+      if(isNew){ var ok=await saveWords([data]); btn.disabled=false; if(ok){ if(inSheet) closeSheet(); else f.reset(); } } else { var ok2=await updateWord(w,data); btn.disabled=false; if(ok2&&inSheet) closeSheet(); } }},
     field("Expression en anglais",el("input",{class:"input",name:"term",id:"f-term-"+sid,required:true,value:w.term||"",autocapitalize:"none",placeholder:"move the needle"})),
     field("Sens en français",el("input",{class:"input",name:"meaning",id:"f-meaning-"+sid,required:true,value:w.meaning||"",placeholder:"avoir un vrai impact"})),
     el("div",{class:"grid3"},field("Situation",selectEl("sit",sitOptions(),defSit,sid)),field("Type",selectEl("type",Object.entries(TYPES),w.type||"expression",sid))),
     field("Phrase d'exemple (facultatif)",el("input",{class:"input",name:"example",id:"f-ex-"+sid,value:exampleOf(w)||"",placeholder:"That campaign didn't move the needle."})),
-    el("details",{class:"more",open:(!isNew&&(w.definition||w.scene||w.note))?true:null},el("summary",{text:"Plus d'options"}),el("div",{class:"stack",style:"margin-top:10px"},
+    el("details",{class:"more",open:(!isNew&&!inSheet&&(w.definition||w.scene||w.note))?true:null},el("summary",{text:"Plus d'options"}),el("div",{class:"stack",style:"margin-top:10px"},
       field("Registre",selectEl("register",[["","—"]].concat(Object.keys(REG).map(function(k){ return [k,REG[k].label]; })),w.register||"",sid)),
       field("Définition en anglais",el("input",{class:"input",name:"definition",id:"f-def-"+sid,value:w.definition||""})),
       field("Situation de jeu (une phrase en anglais)",el("textarea",{class:"input",name:"scene",id:"f-scene-"+sid,rows:"2",value:w.scene||""})),
       field("Partie à masquer, si l'expression est conjuguée",el("input",{class:"input",name:"blank",id:"f-blank-"+sid,value:w.blank||"",placeholder:"moved the needle"})),
       field("Astuce",el("input",{class:"input",name:"note",id:"f-note-"+sid,value:w.note||""})))),
-    el("div",{class:"row nowrap"},el("button",{class:"btn",type:"submit"},isNew?"Ajouter":"Enregistrer"),isNew?null:el("button",{class:"btn sec",type:"button",style:"width:auto",onclick:function(){ S.list.edit=null; render(); }},"Annuler")));
+    el("div",{class:"row nowrap"},el("button",{class:"btn",type:"submit"},isNew?"Ajouter":"Enregistrer"),isNew?null:el("button",{class:"btn sec",type:"button",style:"width:auto",onclick:function(){ if(inSheet){ closeSheet(); return; } S.list.edit=null; render(); }},"Annuler")));
   return f; }
 function importForm(){ var sit=S.prog.settings.sit||"daily"; var sel=sitSelect("imp-sit",sit,function(v){ sit=v||"daily"; },"Quotidien (par défaut)",false);
   var ta=el("textarea",{class:"input",id:"bulk",placeholder:"move the needle | avoir un vrai impact | That campaign didn't move the needle.\nbreak the ice - briser la glace"});
@@ -1100,10 +1105,11 @@ function openSheet(kind,data){ S.sheet={kind:kind,data:data||null}; renderSheet(
 function closeSheet(){ S.sheet=null; renderSheet(); render(); }
 function renderSheet(){ var root=document.getElementById("sheet-root"); if(!S.sheet){ root.replaceChildren(); document.body.classList.remove("sheet-open"); return; }
   if(!ghOn()){ S.sheet=null; toast("Connecte ta clé d'abord"); return; }
-  document.body.classList.add("sheet-open"); var imp=S.sheet.kind==="import";
-  root.replaceChildren(el("div",{class:"sheet-backdrop",onclick:closeSheet}),el("div",{class:"sheet",role:"dialog","aria-modal":"true","aria-label":imp?"Importer une liste":"Ajouter un mot"},el("div",{class:"sheet-grab"}),
-    el("div",{class:"row between nowrap"},el("h2",{text:imp?"Importer une liste":"Ajouter un mot"}),el("button",{class:"iconbtn",type:"button","aria-label":"Fermer",onclick:closeSheet},icon("close",18))),
-    imp?importForm():wordForm(null,true),imp?null:el("button",{class:"linkbtn",type:"button",onclick:function(){ openSheet("import"); }},"Coller toute une liste (Notion, Obsidian)…")));
+  var imp=S.sheet.kind==="import",ed=S.sheet.kind==="edit"; var ew=ed&&S.sheet.data?byId(S.sheet.data.id):null; if(ed&&!ew){ S.sheet=null; renderSheet(); return; }
+  document.body.classList.add("sheet-open"); var title=imp?"Importer une liste":ed?"Modifier le mot":"Ajouter un mot";
+  root.replaceChildren(el("div",{class:"sheet-backdrop",onclick:closeSheet}),el("div",{class:"sheet",role:"dialog","aria-modal":"true","aria-label":title},el("div",{class:"sheet-grab"}),
+    el("div",{class:"row between nowrap"},el("h2",{text:title}),el("button",{class:"iconbtn",type:"button","aria-label":"Fermer",onclick:closeSheet},icon("close",18))),
+    imp?importForm():wordForm(ew,true),imp||ed?null:el("button",{class:"linkbtn",type:"button",onclick:function(){ openSheet("import"); }},"Coller toute une liste (Notion, Obsidian)…")));
   setTimeout(function(){ var f=root.querySelector("input:not([type=password]),textarea"); if(f) try{ f.focus({preventScroll:true}); }catch(e){} },60); }
 function wordRow(w){ var L=S.list; var c=card(w.id); var open=L.open===w.id;
   var row=el("button",{class:"witem",type:"button","aria-expanded":open?"true":"false",onclick:function(){ L.open=open?null:w.id; L.confirmDel=null; L.edit=null; render(); }},
@@ -1219,7 +1225,8 @@ function viewSwipe(){ var sw=S.swipe; if(!sw){ S.tab="home"; return viewHome(); 
   var w=byId(id); var reg=REG[w.register]; var ex=exampleOf(w); var enter=sw.enter; sw.enter=false;
   var cardEl=el("div",{class:"scard top"+(enter?" enter":"")+(sw.revealed?" revealed":""),id:"swipe-card",role:"group","aria-label":"Carte : "+w.term},
     el("span",{class:"stamp yes",text:"JE CONNAIS"}),el("span",{class:"stamp no",text:"À APPRENDRE"}),
-    el("div",{class:"row between nowrap"},el("div",{class:"row"},el("span",{class:"chip moon",text:TYPES[w.type]||"Mot"}),reg?el("span",{class:"chip",text:reg.short}):null),sayBtn(w.term,"")),
+    el("div",{class:"row between nowrap"},el("div",{class:"row"},el("span",{class:"chip moon",text:TYPES[w.type]||"Mot"}),reg?el("span",{class:"chip",text:reg.short}):null),
+      el("div",{class:"row nowrap",style:"gap:6px"},editBtn(w.id),sayBtn(w.term,""))),
     el("div",{class:"bigterm"+(w.type==="phrase"?" phrase":""),text:w.term}),
     el("div",{class:"face-back stack-s"},el("p",{class:"prompt-fr",text:w.meaning}),ex?el("p",{class:"example small"},highlight(ex,blankOf(w))):null),
     el("p",{class:"face-hint small muted",text:"Touche la carte pour voir le sens"}));
