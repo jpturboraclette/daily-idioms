@@ -297,9 +297,13 @@ body.has-dock #app{padding-bottom:calc(260px + env(safe-area-inset-bottom,0px))}
 .scard{grid-area:1/1;position:relative;min-height:330px;border-radius:var(--r-xl);border:1px solid var(--line-2);background:linear-gradient(180deg,#1D2131,#151824);box-shadow:0 26px 50px -26px rgba(0,0,0,.95);display:flex;flex-direction:column;justify-content:center;gap:14px;padding:26px 22px;overflow:hidden;--yes:0;--no:0}
 .scard.back1{transform:translateY(12px) scale(.95);opacity:.7}
 .scard.back2{transform:translateY(24px) scale(.9);opacity:.4}
-.scard.top{z-index:2;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;will-change:transform}
+.scard.top{z-index:2;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;will-change:transform}
 .navcard{touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .swipe-tip{display:flex;justify-content:center;gap:8px;align-items:center}
+.sinfo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 12px;align-items:baseline;font-size:.88rem;color:var(--ink-2);border-top:1px solid var(--line);padding-top:12px;margin-top:2px}
+.sinfo .k{font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.sinfo .chips-w{display:flex;flex-wrap:wrap;gap:4px}
+.sinfo .chip{font-size:.7rem;padding:2px 8px}
 .scard.top.enter{animation:cardin .26s cubic-bezier(.2,.8,.2,1)}
 @keyframes cardin{from{transform:translateY(12px) scale(.95);opacity:.7}}
 .scard::before,.scard::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit}
@@ -575,10 +579,10 @@ function pickNew(n,o){ o=o||{}; var ex=new Set(o.exclude||[]); var pool=S.words.
   function take(list,capped){ shuffle(list).forEach(function(w){ if(out.length>=n||out.indexOf(w)>=0) return; var c=tc[w.type]||0; if(capped&&c>=cap) return; out.push(w); tc[w.type]=c+1; }); }
   take(pri,true); take(pri,false); take(pool,true); take(pool,false); return out.map(function(w){ return w.id; }); }
 function todayPlan(){ var t=today(); var d=S.prog.days[t];
-  if(d&&Array.isArray(d.ids)&&d.ids.length&&d.ids.every(function(id){ return byId(id); })){
+  if(d&&Array.isArray(d.ids)&&d.ids.length&&(S.wordsFresh||d.ids.every(function(id){ return byId(id); }))){
     if(d.done) return d;
-    var stale=d.ids.filter(function(id){ var c=card(id); return c&&!(d.started&&c.src==="hl"&&c.v===t); }); if(!stale.length) return d;
-    d.ids=d.ids.filter(function(id){ return !card(id); }).concat(pickNew(stale.length,{exclude:d.ids})); d.idsTs=Date.now();
+    var stale=d.ids.filter(function(id){ var c=card(id); return !byId(id)||(c&&!(d.started&&c.src==="hl"&&c.v===t)); }); if(!stale.length) return d;
+    d.ids=d.ids.filter(function(id){ return stale.indexOf(id)<0; }).concat(pickNew(stale.length,{exclude:d.ids})); d.idsTs=Date.now();
     if(d.ids.length){ saveProg(); return d; } }
   var per=S.prog.settings.per||5; var ids=pickNew(per);
   if(!ids.length) return null; var rec=dayRec(); rec.ids=ids; rec.idsTs=Date.now(); rec.done=false; saveProg(); return rec; }
@@ -633,7 +637,7 @@ function ghFlushHide(){ if(!ghOn()||!GH.dirty||!GH.sha["progress.json"]) return;
   var body=JSON.stringify({message:"Progression "+today(),content:b64enc(JSON.stringify(S.prog)),branch:GH.cfg.branch,sha:GH.sha["progress.json"]});
   fetch(ghUrl("progress.json"),{method:"PUT",headers:ghHeaders(true),body:body,keepalive:body.length<60000}).then(function(r){ if(r.ok) return r.json().then(function(j){ GH.sha["progress.json"]=j.content.sha; GH.dirty=false; }); }).catch(function(){}); }catch(e){} }
 function cleanWords(list){ return (list||[]).filter(function(w){ return w&&w.id&&w.term&&w.meaning; }).sort(function(a,b){ return (a.added||0)-(b.added||0); }); }
-async function ghPullWords(){ var w=await ghGet("words.json"); if(Array.isArray(w)){ setWords(cleanWords(w)); lsSet("di-words",S.words); } }
+async function ghPullWords(){ var w=await ghGet("words.json"); if(Array.isArray(w)){ setWords(cleanWords(w)); lsSet("di-words",S.words); S.wordsFresh=true; } }
 async function ghPullGuide(){ try{ var g=await ghGet("guide.json"); if(g&&Array.isArray(g.fiches)){ S.guide=g; S.guideText=new Map(); lsSet("di-guide",g); } }catch(e){} }
 async function ghWordsOp(fn,msg){ for(var attempt=0;attempt<2;attempt++){ var list=(await ghGet("words.json"))||[]; var out=fn(list.slice());
     try{ await ghPut("words.json",out,msg); setWords(cleanWords(out)); lsSet("di-words",S.words); return; }catch(e){ if(!(e.status===409||e.status===422)||attempt) throw e; } } }
@@ -810,15 +814,18 @@ function swipeUndo(){ var sw=S.swipe; if(!sw||sw.state!=="run") return; var h=sw
 function swipeEnd(all){ var sw=S.swipe; sw.state="end"; sw.exhausted=!!all; if(!sw.ended&&sw.left.length+sw.right.length>=5){ sw.ended=true; var d=dayRec(); d.sessions=(d.sessions||0)+1; addXP(5); } saveProg(true); if(all) sfx("win"); }
 function swipeQuit(){ var sw=S.swipe; if(!sw) return; if(!sw.left.length&&!sw.right.length){ leaveSwipe(); return; } swipeEnd(false); render(); scrollTop(); }
 function leaveSwipe(){ var from=S.swipe&&S.swipe.from; S.swipe=null; S.tab=from==="games"?"games":"home"; saveProg(true); render(); scrollTop(); }
-function swipeable(node){ var sx=0,sy=0,dx=0,dy=0,on=false,pid=null,t0=0,moved=false;
+function swipeable(node){ var sx=0,sy=0,dx=0,dy=0,on=false,pid=null,t0=0,moved=false,dir=null;
   function tint(){ var p=Math.min(1,Math.abs(dx)/100); node.style.setProperty("--yes",dx>0?p:0); node.style.setProperty("--no",dx<0?p:0); }
-  node.addEventListener("pointerdown",function(e){ if(e.button>0||node._gone||(e.target.closest&&e.target.closest("button"))) return; on=true; moved=false; pid=e.pointerId; sx=e.clientX; sy=e.clientY; dx=0; dy=0; t0=performance.now();
-    try{ node.setPointerCapture(pid); }catch(_){} node.classList.remove("enter"); node.style.transition="none"; });
-  node.addEventListener("pointermove",function(e){ if(!on||e.pointerId!==pid) return; dx=e.clientX-sx; dy=e.clientY-sy; if(Math.abs(dx)>6||Math.abs(dy)>6) moved=true;
-    node.style.transform="translate("+dx+"px,"+(dy*0.35)+"px) rotate("+(dx/16)+"deg)"; tint(); });
-  function end(e){ if(!on||e.pointerId!==pid) return; on=false; var v=Math.abs(dx)/Math.max(1,performance.now()-t0);
-    var th=Math.min(110,(node.offsetWidth||360)*0.26); if(Math.abs(dx)>th||(Math.abs(dx)>40&&v>0.45)){ flyOut(node,dx>0?1:-1,dy); return; }
-    node.style.transition="transform .3s cubic-bezier(.2,.8,.2,1)"; node.style.transform=""; dx=0; tint();
+  node.addEventListener("pointerdown",function(e){ if(e.button>0||node._gone||(e.target.closest&&e.target.closest("button,a"))) return; on=true; moved=false; dir=null; pid=e.pointerId; sx=e.clientX; sy=e.clientY; dx=0; dy=0; t0=performance.now();
+    node.classList.remove("enter"); node.style.transition="none"; });
+  node.addEventListener("pointermove",function(e){ if(!on||e.pointerId!==pid) return; var mx=e.clientX-sx,my=e.clientY-sy;
+    if(dir===null&&(Math.abs(mx)>8||Math.abs(my)>8)){ moved=true; dir=Math.abs(mx)>=Math.abs(my)?"h":"v"; if(dir==="h"){ try{ node.setPointerCapture(pid); }catch(_){} } }
+    if(dir!=="h") return; dx=mx; dy=my; node.style.transform="translate("+dx+"px,"+(dy*0.35)+"px) rotate("+(dx/16)+"deg)"; tint(); });
+  function end(e){ if(!on||e.pointerId!==pid) return; on=false;
+    if(dir==="h"){ var v=Math.abs(dx)/Math.max(1,performance.now()-t0); var th=Math.min(110,(node.offsetWidth||360)*0.26);
+      if(Math.abs(dx)>th||(Math.abs(dx)>40&&v>0.45)){ flyOut(node,dx>0?1:-1,dy); return; }
+      node.style.transition="transform .3s cubic-bezier(.2,.8,.2,1)"; node.style.transform=""; dx=0; tint(); return; }
+    node.style.transition="";
     if(!moved&&e.type==="pointerup"&&S.swipe){ node.classList.toggle("revealed"); S.swipe.revealed=node.classList.contains("revealed"); } }
   node.addEventListener("pointerup",end); node.addEventListener("pointercancel",end); }
 function flyOut(node,dir,dy){ if(node._gone) return; node._gone=true; node.classList.remove("enter"); node.style.transition="transform .25s ease-in, opacity .25s ease-in";
@@ -884,10 +891,19 @@ function sitSelect(id,value,onchange,allLabel,countFn){ if(countFn===undefined) 
     Object.keys(SIT_GROUPS).map(function(g){ var opts=SITS.filter(function(x){ return x.g===g&&(!countFn||x.k===value||countFn(x.k)>0); }); if(!opts.length) return null;
       return el("optgroup",{label:SIT_GROUPS[g]},opts.map(function(x){ return el("option",{value:x.k},x.l+(countFn?" · "+countFn(x.k):"")); })); }));
   s.value=value||""; return s; }
+function delBtn(id){ return el("button",{class:"iconbtn danger",type:"button","data-del":id,"aria-label":"Supprimer ce mot",title:"Supprimer",onclick:function(e){ e.stopPropagation(); openSheet("delete",{id:id}); }},icon("trash",16)); }
+function cardInfo(w){ var c=card(w.id); var reg=REG[w.register]; var ex=exampleOf(w); var sc=successOf(c);
+  function row(k,v){ return v?[el("span",{class:"k",text:k}),v]:null; }
+  return el("div",{class:"face-back stack-s"},el("p",{class:"prompt-fr",text:w.meaning}),w.definition?el("p",{class:"small muted",text:w.definition}):null,
+    ex?el("p",{class:"example small"},highlight(ex,blankOf(w))):null,
+    el("div",{class:"sinfo"},row("Catégories",el("div",{class:"chips-w"},sitsOf(w).map(function(k){ return el("span",{class:"chip",text:sitLabel(k)}); }))),
+      row("Type",el("span",{text:TYPES[w.type]||"Mot"})),row("Registre",reg?el("span",{text:reg.label}):null),
+      row("Quand",w.scene?el("span",{class:"small",text:w.scene}):null),row("Astuce",w.note?el("span",{class:"small",text:w.note}):null),
+      row("Niveau",c?el("span",{text:"Niv. "+lvlOf(c)+"/"+LVMAX+" · "+(c.xp||0)+" XP · "+(c.due&&c.due>today()?"revient dans "+fmtIvl(daysBetween(today(),c.due)):"à revoir")+(sc!=null?" · réussite "+sc+" %":"")}):el("span",{class:"muted",text:queued(w.id)?"À apprendre":"Nouveau, jamais vu"})))); }
 function editBtn(id){ return el("button",{class:"iconbtn",type:"button","data-edit":id,"aria-label":"Modifier ce mot",title:"Modifier",onclick:function(e){ e.stopPropagation(); openSheet("edit",{id:id}); }},icon("edit",16)); }
 function wordCard(w){ var reg=REG[w.register]; var ex=exampleOf(w); var ph=w.type==="phrase";
   return el("div",{class:"card stack word"},
-    el("div",{class:"row between"},el("div",{class:"row"},el("span",{class:"chip moon",text:TYPES[w.type]||"Mot"}),reg?el("span",{class:"chip",text:reg.short}):null,el("span",{class:"chip",text:sitLabel(sitsOf(w)[0])})),
+    el("div",{class:"row between"},el("div",{class:"row"},el("span",{class:"chip moon",text:TYPES[w.type]||"Mot"}),reg?el("span",{class:"chip",text:reg.short}):null,sitsOf(w).map(function(k){ return el("span",{class:"chip",text:sitLabel(k)}); })),
       el("div",{class:"row nowrap",style:"gap:6px"},editBtn(w.id),sayBtn(w.term))),
     el("div",{class:"bigterm"+(ph?" phrase":""),text:w.term}),
     el("div",{class:"stack-s"},el("p",{class:"prompt-fr",text:w.meaning}),w.definition?el("p",{class:"muted",text:w.definition}):null),
@@ -995,11 +1011,11 @@ function viewHome(){ var now=new Date(),t=today(); var stk=streak(); var blood=s
   if(!ghOn()) return el("div",{class:"stack"},head,connectCard());
   if(!S.loaded) return el("div",{class:"stack"},head,loadingView());
   if(!S.words.length) return el("div",{class:"stack"},head,GH.state==="err"?connectCard():emptyWords());
-  var plan=todayPlan(); var d=S.prog.days[t]||{}; var done=!!d.done; var n=plan?plan.ids.length:0; var tx=d.xp||0; var per=S.prog.settings.per||5;
+  var plan=todayPlan(); var d=S.prog.days[t]||{}; var done=!!d.done; var n=plan?plan.ids.filter(byId).length:0; var tx=d.xp||0; var per=S.prog.settings.per||5;
   var hero=el("div",{class:"card hero stack"+(blood?" blood":"")},
     el("div",{class:"hero-grid"},moonSvg(Math.min(1,tx/100),blood),el("div",{class:"stack-s",style:"gap:4px;min-width:0"},el("span",{class:"eyebrow",text:blood?"Blood Moon · "+stk+" jours d'affilée":"Highlight du jour"}),
       el("h2",{text:!plan?"Tout est trié":done?"Tes "+n+" du jour sont validés":"Tes "+n+" expressions du jour"}),el("span",{class:"small muted",text:fmtNum(tx)+" / 100 XP aujourd'hui"+(done||!plan?"":" · 2 min")}))),
-    plan?el("div",{class:"terms"},plan.ids.map(function(id){ return el("span",{class:"term-chip"+(done?" done":""),text:byId(id).term}); })):null,
+    plan?el("div",{class:"terms"},plan.ids.filter(byId).map(function(id){ return el("span",{class:"term-chip"+(done?" done":""),text:byId(id).term}); })):null,
     !plan?el("button",{class:"btn",type:"button",onclick:function(){ openSheet("add"); }},icon("plus",18),"Ajouter des mots")
     :done?el("div",{class:"stack-s"},el("button",{class:"btn",id:"btn-play-today",type:"button",onclick:function(){ start("mix",{ids:plan.ids}); }},icon("game",18),"Jouer avec mes "+n),
         el("div",{class:"grid2"},el("button",{class:"btn ghost",id:"btn-more",type:"button",onclick:function(){ start("highlight",{more:true}); }},icon("plus",18),"Encore "+per),
@@ -1077,8 +1093,13 @@ async function updateWord(w,data){ var OPT=["register","blank","scene","note","d
   try{ await ghWordsOp(function(list){ return list.map(function(x){ if(x.id!==w.id) return x; var o=Object.assign({id:w.id},x,data,{edited:true});
         OPT.forEach(function(k){ if(!data[k]) delete o[k]; }); var old=sitsOf(x); o.sit=uniq((data.sit||[]).concat(old.filter(function(k){ return (data.sit||[]).indexOf(k)<0&&old.indexOf(data.sit&&data.sit[0])>=0; }))); return o; }); },"Modification : "+(data.term||w.term));
     S.list.edit=null; render(); toast("Enregistré"); return true; }catch(e){ toast("Enregistrement impossible : "+ghErrMsg(e)); return false; } }
-async function delWord(w){ S.list.confirmDel=null; S.list.open=null; delete S.prog.cards[w.id]; saveProg();
-  try{ await ghWordsOp(function(list){ return list.filter(function(x){ return x.id!==w.id; }); },"Suppression : "+w.term); render(); toast("Supprimé"); }catch(e){ toast("Suppression impossible : "+ghErrMsg(e)); } }
+async function delWord(w){ S.list.confirmDel=null; S.list.open=null;
+  try{ await ghWordsOp(function(list){ return list.filter(function(x){ return x.id!==w.id; }); },"Suppression : "+w.term); delete S.prog.cards[w.id]; saveProg(); render(); toast("Supprimé"); return true; }
+  catch(e){ toast("Suppression impossible : "+ghErrMsg(e)); return false; } }
+async function removeWord(id){ var w=byId(id); if(!w){ closeSheet(); return; } var ok=await delWord(w); var sw=S.swipe;
+  if(ok&&sw){ var i=sw.deck.indexOf(id); if(i>=0){ sw.deck.splice(i,1); if(i<sw.i) sw.i--; sw.hist=sw.hist.filter(function(h){ return h.id!==id; }); sw.left=sw.left.filter(function(x){ return x!==id; }); sw.right=sw.right.filter(function(x){ return x!==id; });
+      if(sw.last&&sw.last.id===id) sw.last=null; sw.enter=true; sw.revealed=false; if(sw.state==="run"&&sw.i>=sw.deck.length) swipeEnd(true); } }
+  closeSheet(); }
 function markKnown(id){ var t=today(); var c=card(id)||(S.prog.cards[id]={seen:0,ok:0,ko:0,src:"known",v:t}); c.xp=perLvl()*LVMAX; c.ivl=LV[LVMAX]; c.due=addDays(t,LV[LVMAX]); c.last=t; if(queued(id)) qSet(id,false);
   saveProg(true); toast("Maîtrisée : elle reviendra dans 3 mois"); render(); }
 function relearn(id){ var c=card(id); if(!c) return; c.xp=Math.max(0,(c.xp||0)-perLvl()); c.ivl=LV[lvlOf(c)]; c.due=addDays(today(),1); saveProg(true); toast("Elle reviendra demain"); render(); }
@@ -1113,8 +1134,13 @@ function openSheet(kind,data){ S.sheet={kind:kind,data:data||null}; renderSheet(
 function closeSheet(){ S.sheet=null; renderSheet(); render(); }
 function renderSheet(){ var root=document.getElementById("sheet-root"); if(!S.sheet){ root.replaceChildren(); document.body.classList.remove("sheet-open"); return; }
   if(!ghOn()){ S.sheet=null; toast("Connecte ta clé d'abord"); return; }
-  var imp=S.sheet.kind==="import",ed=S.sheet.kind==="edit"; var ew=ed&&S.sheet.data?byId(S.sheet.data.id):null; if(ed&&!ew){ S.sheet=null; renderSheet(); return; }
-  document.body.classList.add("sheet-open"); var title=imp?"Importer une liste":ed?"Modifier le mot":"Ajouter un mot";
+  var imp=S.sheet.kind==="import",ed=S.sheet.kind==="edit",del=S.sheet.kind==="delete"; var ew=(ed||del)&&S.sheet.data?byId(S.sheet.data.id):null; if((ed||del)&&!ew){ S.sheet=null; renderSheet(); return; }
+  document.body.classList.add("sheet-open"); var title=imp?"Importer une liste":ed?"Modifier le mot":del?"Supprimer ce mot ?":"Ajouter un mot";
+  if(del){ root.replaceChildren(el("div",{class:"sheet-backdrop",onclick:closeSheet}),el("div",{class:"sheet",role:"dialog","aria-modal":"true","aria-label":title},el("div",{class:"sheet-grab"}),el("h2",{text:title}),
+      el("div",{class:"card flat stack-s"},el("b",{text:ew.term}),el("span",{class:"small muted",text:ew.meaning})),
+      el("p",{class:"small muted",text:"Il sera retiré de ta liste, de tes jeux et de ta progression. Pas de retour en arrière."}),
+      el("div",{class:"row nowrap"},el("button",{class:"btn danger",id:"btn-del-confirm",type:"button",onclick:function(e){ e.currentTarget.disabled=true; removeWord(ew.id); }},icon("trash",18),"Supprimer"),
+        el("button",{class:"btn sec",type:"button",style:"width:auto",onclick:closeSheet},"Annuler")))); return; }
   root.replaceChildren(el("div",{class:"sheet-backdrop",onclick:closeSheet}),el("div",{class:"sheet",role:"dialog","aria-modal":"true","aria-label":title},el("div",{class:"sheet-grab"}),
     el("div",{class:"row between nowrap"},el("h2",{text:title}),el("button",{class:"iconbtn",type:"button","aria-label":"Fermer",onclick:closeSheet},icon("close",18))),
     imp?importForm():wordForm(ew,true),imp||ed?null:el("button",{class:"linkbtn",type:"button",onclick:function(){ openSheet("import"); }},"Coller toute une liste (Notion, Obsidian)…")));
@@ -1229,7 +1255,7 @@ function viewSprint(){ var sp=S.sprint; if(!sp){ S.tab="home"; return viewHome()
     prev?el("p",{class:"small muted"},"Raté : ",el("b",{text:prev.term})," veut dire « "+prev.meaning+" »"):el("p",{class:"xs muted",text:"Au clavier : ← faux · → vrai"})); }
 
 /* ---------- tri express : vue ---------- */
-function viewSwipe(){ var sw=S.swipe; if(!sw){ S.tab="home"; return viewHome(); } var total=sw.deck.length,left=Math.max(0,total-sw.i);
+function viewSwipe(){ var sw=S.swipe; if(!sw){ S.tab="home"; return viewHome(); } while(sw.deck[sw.i]&&!byId(sw.deck[sw.i])) sw.deck.splice(sw.i,1); var total=sw.deck.length,left=Math.max(0,total-sw.i);
   var top=el("div",{class:"topbar"},el("button",{class:"xbtn",id:"sw-close",type:"button","aria-label":"Pause",onclick:swipeQuit},icon("close",18)),
     el("div",{class:"bar",role:"progressbar","aria-label":"Progression du tri","aria-valuemin":"0","aria-valuemax":String(total),"aria-valuenow":String(sw.i)},el("i",{style:"width:"+Math.round(100*sw.i/Math.max(1,total))+"%"})),
     el("span",{class:"chip rose","aria-label":"À apprendre"},icon("x",13),String(sw.left.length)),el("span",{class:"chip mint","aria-label":"Connus"},icon("check",13),String(sw.right.length)));
@@ -1244,10 +1270,10 @@ function viewSwipe(){ var sw=S.swipe; if(!sw){ S.tab="home"; return viewHome(); 
   var cardEl=el("div",{class:"scard top"+(enter?" enter":"")+(sw.revealed?" revealed":""),id:"swipe-card",role:"group","aria-label":"Carte : "+w.term},
     el("span",{class:"stamp yes",text:kc?"+1 XP":"JE CONNAIS"}),el("span",{class:"stamp no",text:kc?"À REVOIR":"À APPRENDRE"}),
     el("div",{class:"row between nowrap"},el("div",{class:"row"},kc?el("span",{class:"chip sky",text:"Révision · niv. "+lvlOf(kc)}):el("span",{class:"chip moon",text:"Nouveau"}),el("span",{class:"chip",text:TYPES[w.type]||"Mot"})),
-      el("div",{class:"row nowrap",style:"gap:6px"},editBtn(w.id),sayBtn(w.term,""))),
+      el("div",{class:"row nowrap",style:"gap:6px"},delBtn(w.id),editBtn(w.id),sayBtn(w.term,""))),
     el("div",{class:"bigterm"+(w.type==="phrase"?" phrase":""),text:w.term}),
-    el("div",{class:"face-back stack-s"},el("p",{class:"prompt-fr",text:w.meaning}),ex?el("p",{class:"example small"},highlight(ex,blankOf(w))):null),
-    el("p",{class:"face-hint small muted",text:"Touche la carte pour voir le sens"}));
+    cardInfo(w),
+    el("p",{class:"face-hint small muted",text:"Touche la carte pour voir le sens et les infos"}));
   swipeable(cardEl);
   var stage=el("div",{class:"swipe-stage"},left>2?el("div",{class:"scard back2","aria-hidden":"true"}):null,left>1?el("div",{class:"scard back1","aria-hidden":"true"}):null,cardEl);
   var last=sw.last&&byId(sw.last.id);
