@@ -264,11 +264,11 @@ body.has-dock #app{padding-bottom:calc(260px + env(safe-area-inset-bottom,0px))}
 .num{text-align:right;font-variant-numeric:tabular-nums}
 .segbar{display:flex;gap:2px;height:8px;border-radius:99px;overflow:hidden;background:var(--surface)}
 .segbar i{flex-basis:0;min-width:3px}.segbar .r{background:var(--surface-3)}
-.cols{display:flex;align-items:flex-end;gap:10px;height:112px;border-bottom:1px solid var(--line);padding-top:6px}
-.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;min-width:0;height:100%}
-.col i{display:block;width:min(24px,100%);background:var(--moon);border-radius:4px 4px 0 0}
+.fc-cols{display:flex;align-items:flex-end;gap:10px;height:112px;border-bottom:1px solid var(--line);padding-top:6px}
+.fc-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;min-width:0;height:100%}
+.fc-col i{display:block;width:min(24px,100%);background:var(--moon);border-radius:4px 4px 0 0}
 .cv{font-weight:600;font-variant-numeric:tabular-nums}
-.colx{display:flex;gap:10px}.colx span{flex:1;text-align:center}
+.fc-x{display:flex;gap:10px}.fc-x span{flex:1;text-align:center}
 .setting{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .seg{display:flex;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:3px;gap:3px;overflow-x:auto}
 .seg button{flex:1;border:0;background:none;border-radius:11px;padding:8px 10px;font-size:.84rem;font-weight:600;color:var(--muted);white-space:nowrap}
@@ -303,11 +303,11 @@ body.has-dock #app{padding-bottom:calc(260px + env(safe-area-inset-bottom,0px))}
 .stok.fixed span{color:var(--mint)}
 .stok.no{border-color:var(--rose);background:var(--rose-bg);animation:shake .3s}
 .tonecard{min-height:230px;align-items:center;text-align:center}
-.sky{position:relative;height:190px;border-radius:24px;overflow:hidden;border:1px solid var(--line-2);background:radial-gradient(120% 90% at 50% 0%,#1B2033 0%,#0B0D15 70%)}
-.sky .stars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 22%,#fff8 50%,transparent 51%),radial-gradient(1.5px 1.5px at 72% 14%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 42% 38%,#fff6 50%,transparent 51%),radial-gradient(1.5px 1.5px at 88% 46%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 24% 60%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 60% 66%,#fff4 50%,transparent 51%)}
+.asky{position:relative;height:190px;border-radius:24px;overflow:hidden;border:1px solid var(--line-2);background:radial-gradient(120% 90% at 50% 0%,#1B2033 0%,#0B0D15 70%)}
+.asky .stars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 22%,#fff8 50%,transparent 51%),radial-gradient(1.5px 1.5px at 72% 14%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 42% 38%,#fff6 50%,transparent 51%),radial-gradient(1.5px 1.5px at 88% 46%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 24% 60%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 60% 66%,#fff4 50%,transparent 51%)}
 .amoon{position:absolute;left:50%;width:62px;height:62px;margin-left:-31px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE8BC,#FFB547 60%,#F59E2E);box-shadow:0 0 30px 6px rgba(255,181,71,.45);transition:bottom .12s linear}
 .horizon{position:absolute;left:0;right:0;bottom:0;height:12%;background:linear-gradient(180deg,rgba(255,90,71,0),rgba(255,90,71,.25));border-top:1px solid rgba(255,90,71,.35)}
-.sky.danger{border-color:rgba(255,90,71,.6)}.sky.danger .horizon{height:22%;background:linear-gradient(180deg,rgba(255,90,71,0),rgba(255,90,71,.5))}.sky.danger .amoon{background:radial-gradient(circle at 35% 30%,#FFB4A0,#FF5A47 65%);box-shadow:0 0 30px 6px rgba(255,90,71,.5)}
+.asky.danger{border-color:rgba(255,90,71,.6)}.asky.danger .horizon{height:22%;background:linear-gradient(180deg,rgba(255,90,71,0),rgba(255,90,71,.5))}.asky.danger .amoon{background:radial-gradient(circle at 35% 30%,#FFB4A0,#FF5A47 65%);box-shadow:0 0 30px 6px rgba(255,90,71,.5)}
 .cbubs{position:absolute;top:0;bottom:0;right:-6px;display:flex;flex-direction:column;justify-content:space-evenly;align-items:flex-end;pointer-events:none;z-index:6}
 .cbub{--bc:var(--mint);--glow:rgba(52,211,153,.32);width:84px;height:84px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;padding:4px;
   background:rgba(16,18,26,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:2px solid var(--bc);color:var(--bc);
@@ -404,6 +404,10 @@ body.focus-mode .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 @media (max-width:380px){.kpis.three{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.moonbox{width:80px;height:80px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* iPhone Duo plié : barre d'état en îlot en haut à droite. Pleine largeur, seul ce coin est réservé. */
+#sidecap{display:none}
+body.side-r #sidecap,body.side-l #sidecap{display:block;position:fixed;top:0;width:calc(var(--side-inset,0px) + 12px);height:172px;z-index:29;pointer-events:none;
+  background:rgba(10,11,16,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)}
+body.side-r #sidecap{right:0;border-bottom-left-radius:22px}body.side-l #sidecap{left:0;border-bottom-right-radius:22px}
 body.side-r #app{padding-right:16px}
 body.side-l #app{padding-left:16px}
 body.side-r .page-head,body.side-r .topbar{padding-right:var(--side-inset,0px)}
@@ -418,6 +422,7 @@ body.side-r .topbar,body.side-l .topbar{margin-bottom:88px}
 <div id="sheet-root"></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <canvas id="fx" aria-hidden="true"></canvas>
+<div id="sidecap" aria-hidden="true"></div>
 <script>
 (function(){
 "use strict";
@@ -1111,8 +1116,8 @@ function distBar(onPick){ var c=distribution(); var tot=S.words.length||1; var o
   var bar=el("div",{class:"dist",role:"img","aria-label":order.map(function(o){ return o[1]+" "+c[o[0]]; }).join(", ")}); order.forEach(function(o){ if(c[o[0]]>0) bar.append(el("i",{class:"s-"+o[0],style:"flex-grow:"+c[o[0]]})); });
   return el("div",{class:"stack-s"},bar,el("div",{class:"legend"},order.map(function(o){ return el("button",{type:"button",onclick:function(){ if(onPick) onPick(o[0]); }},el("i",{class:"s-"+o[0]}),o[1]+" ",el("b",{text:String(c[o[0]])})); }))); }
 function forecast(){ var t=today(); var days=[0,1,2,3,4,5,6].map(function(i){ var k=addDays(t,i); return {k:k,n:S.words.filter(function(w){ var c=card(w.id); return c&&c.due&&(i===0?c.due<=k:c.due===k); }).length}; }); var max=Math.max.apply(null,[1].concat(days.map(function(d){ return d.n; })));
-  return el("div",{class:"stack-s"},el("div",{class:"cols",role:"img","aria-label":"Révisions des 7 prochains jours : "+days.map(function(d){ return fmtDay(d.k,{weekday:"short"})+" "+d.n; }).join(", ")},days.map(function(d){ return el("div",{class:"col",title:fmtDay(d.k,{weekday:"long",day:"numeric"})+" : "+plural(d.n,"carte","cartes")},el("span",{class:"cv xs",text:String(d.n)}),el("i",{style:"height:"+(d.n?Math.max(4,Math.round(78*d.n/max)):0)+"px"})); })),
-    el("div",{class:"colx"},days.map(function(d,i){ return el("span",{class:"xs muted",text:i===0?"Auj.":fmtDay(d.k,{weekday:"short"}).replace(".","")}); }))); }
+  return el("div",{class:"stack-s"},el("div",{class:"fc-cols",role:"img","aria-label":"Révisions des 7 prochains jours : "+days.map(function(d){ return fmtDay(d.k,{weekday:"short"})+" "+d.n; }).join(", ")},days.map(function(d){ return el("div",{class:"fc-col",title:fmtDay(d.k,{weekday:"long",day:"numeric"})+" : "+plural(d.n,"carte","cartes")},el("span",{class:"cv xs",text:String(d.n)}),el("i",{style:"height:"+(d.n?Math.max(4,Math.round(78*d.n/max)):0)+"px"})); })),
+    el("div",{class:"fc-x"},days.map(function(d,i){ return el("span",{class:"xs muted",text:i===0?"Auj.":fmtDay(d.k,{weekday:"short"}).replace(".","")}); }))); }
 function gameTile(g,sit){ var n=gameCount(g.k,sit); var ok=n>=3;
   return el("button",{class:"qa-btn",id:"game-"+g.k,type:"button",disabled:!ok,onclick:function(){ start("game",{type:g.k,sit:sit}); }},el("span",{class:"qa-ic "+g.c},icon(g.ic,20)),el("b",{text:g.l}),el("span",{class:"xs muted",text:ok?g.d:"Dès 3 mots validés"})); }
 function viewGames(){ var L=learnedIds().length;
@@ -1387,7 +1392,7 @@ function viewArcade(){ var a=S.arcade; if(!a){ S.tab="games"; return viewGames()
   if(tone){ var c=swipeNav(el("div",{class:"card flashcard navcard tonecard"+(a.last?(a.last.ok?" flash-ok":" flash-no"):""),id:"tone-card"},el("span",{class:"chip",text:TYPES[w.type]||"Mot"}),el("div",{class:"bigterm"+(w.type==="phrase"?" phrase":""),text:w.term}),
         el("span",{class:"small muted",text:"← négatif · positif →"})),function(){ arcadeAnswer(false); },function(){ arcadeAnswer(true); });
     return el("div",{class:"stack","data-step":"tone-run"},top,stats,c,el("div",{class:"tf"},el("button",{class:"btn sec",id:"tone-neg",type:"button",onclick:function(){ arcadeAnswer(false); }},"− Négatif"),el("button",{class:"btn mint",id:"tone-pos",type:"button",onclick:function(){ arcadeAnswer(true); }},"+ Positif")),lastEl); }
-  var sky=el("div",{class:"sky"+(a.alt<25?" danger":""),id:"arc-sky",role:"img","aria-label":"Altitude de la lune"},el("div",{class:"stars"}),el("div",{class:"amoon",id:"arc-moon",style:"bottom:calc("+a.alt+"% * 0.6 + 5%)"}),el("div",{class:"horizon"}));
+  var sky=el("div",{class:"asky"+(a.alt<25?" danger":""),id:"arc-sky",role:"img","aria-label":"Altitude de la lune"},el("div",{class:"stars"}),el("div",{class:"amoon",id:"arc-moon",style:"bottom:calc("+a.alt+"% * 0.6 + 5%)"}),el("div",{class:"horizon"}));
   return el("div",{class:"stack","data-step":"ascent-run"},top,sky,el("div",{class:"card stack-s pop",style:"text-align:center"},el("div",{class:"bigterm"+(w.type==="phrase"?" phrase":""),text:w.term})),
     el("div",{class:"opts"},a.q.opts.map(function(o,i){ return el("button",{class:"opt",type:"button",onclick:function(){ arcadeAnswer(o); }},el("span",{class:"k",text:String(i+1)}),el("span",{class:"t",text:o})); })),lastEl); }
 
