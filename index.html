@@ -521,7 +521,7 @@ function related(a,b){ var ga=GMAP.get(a),gb=GMAP.get(b); if(ga&&gb){ var hit=fa
   var A=byId(a),B=byId(b); if(A&&B&&A.type==="phrase"&&B.type==="phrase"){ var sa=sitsOf(A); return sitsOf(B).some(function(x){ return sa.indexOf(x)>=0; }); } return false; }
 
 /* ---------- progression & répétition espacée (SM-2, comme Anki) ---------- */
-function defaultProg(){ return {v:4,cards:{},days:{},xp:0,best:{streak:0,sprint:0,quiz:0},settings:{per:5,sound:true,sit:"",ts:0,xpl:2},used:{},queue:{},read:{}}; }
+function defaultProg(){ return {v:4,cards:{},days:{},xp:0,best:{streak:0,sprint:0,quiz:0},settings:{per:5,sound:true,sit:"",ts:0,xpl:2},used:{},queue:{},read:{},reset:0}; }
 var INTV=[0,1,3,7,14,30,60];
 /* Chaque mot a de l'XP : +1 par bonne réponse (au plus 1 par jour), un niveau tous les X points.
    Le niveau fixe le rythme : niv. 0 aujourd'hui … niv. 7 tous les 3 mois. Une erreur fait perdre un niveau et le mot revient tout de suite. */
@@ -529,7 +529,7 @@ var LV=[0,1,3,7,14,30,60,90],LVMAX=7;
 function perLvl(){ return Math.max(1,Math.min(5,(S.prog&&S.prog.settings&&S.prog.settings.xpl)||2)); }
 function lvlFromIvl(iv){ var L=0; for(var i=0;i<LV.length;i++) if((iv||0)>=LV[i]) L=i; return L; }
 function normProg(p){ var d=defaultProg(); p=(p&&typeof p==="object")?clone(p):{};
-  var out={v:4,cards:p.cards||{},days:p.days||{},xp:+p.xp||0,best:Object.assign(d.best,p.best||{}),settings:Object.assign(d.settings,p.settings||{}),used:p.used||{},queue:p.queue||{},read:p.read||{}};
+  var out={v:4,cards:p.cards||{},days:p.days||{},xp:+p.xp||0,best:Object.assign(d.best,p.best||{}),settings:Object.assign(d.settings,p.settings||{}),used:p.used||{},queue:p.queue||{},read:p.read||{},reset:+p.reset||0};
   delete out.settings.focus;
   Object.keys(out.cards).forEach(function(id){ var c=out.cards[id]; if(c.xp==null){ var iv=c.ivl!=null?c.ivl:INTV[Math.max(1,Math.min(6,c.box||1))]; c.xp=2*lvlFromIvl(iv); c.ivl=LV[lvlFromIvl(iv)]; } delete c.ease; delete c.reps; delete c.box; });
   return out; }
@@ -613,7 +613,7 @@ function mergeDay(x,y){ var o=Object.assign({},x,y);
   var xs=!!(x.ids&&x.ids.length),ys=!!(y.ids&&y.ids.length),src=!xs?y:!ys?x:(!!x.started!==!!y.started?(x.started?x:y):((x.idsTs||0)>(y.idsTs||0)?x:y));
   if(src.ids){ o.ids=src.ids; if(src.idsTs) o.idsTs=src.idsTs; else delete o.idsTs; }
   if(x.ch&&x.ch.done) o.ch=x.ch; else if(y.ch) o.ch=y.ch; else if(x.ch) o.ch=x.ch; return o; }
-function mergeProg(a,b){ var A=normProg(a),out=normProg(b);
+function mergeProg(a,b){ var A=normProg(a),out=normProg(b); if(A.reset!==out.reset) return A.reset>out.reset?A:out;
   Object.keys(A.cards).forEach(function(id){ var x=A.cards[id],y=out.cards[id]; if(!y){ out.cards[id]=x; return; }
     var kx=(x.last||"0000-00-00")+"|"+String(x.seen||0).padStart(5,"0"),ky=(y.last||"0000-00-00")+"|"+String(y.seen||0).padStart(5,"0"); if(kx>ky) out.cards[id]=x; });
   Object.keys(A.days).forEach(function(k){ out.days[k]=out.days[k]?mergeDay(A.days[k],out.days[k]):A.days[k]; });
@@ -1186,7 +1186,8 @@ function levelsPanel(){ var X=perLvl(); var counts=LV.map(function(_,L){ return 
   return el("div",{class:"card stack-s"},el("h3",{text:"Niveaux des mots"}),el("p",{class:"xs muted",text:"+1 XP par bonne réponse (jeux, cartes ou swipe à droite), au plus une fois par jour. "+plural(X,"point","points")+" = 1 niveau. Une erreur fait perdre un niveau."}),
     el("div",{class:"wlist"},LV.map(function(d,L){ return el("div",{class:"witem"},el("div",{class:"h"},el("b",{text:"Niv. "+L+(names[L]?" · "+names[L]:"")}),el("span",{class:"pct "+(L>=6?"hi":L>=3?"mid":"new"),text:String(counts[L])})),
       el("span",{class:"xs muted",text:"revient "+(d===0?"le jour même":d===1?"le lendemain":d<30?"tous les "+d+" jours":d<45?"tous les mois":"tous les "+Math.round(d/30)+" mois")})); }))); }
-function resetProg(){ var keep=S.prog.settings; S.prog=defaultProg(); S.prog.settings=keep; S.stats.confirmReset=false; saveProg(true); toast("Progression réinitialisée"); render(); }
+function resetProg(){ var keep=S.prog.settings; S.prog=defaultProg(); S.prog.settings=keep; S.prog.reset=Date.now(); S.stats.confirmReset=false; S.session=null; S.swipe=null; S.lastWords=[];
+  saveProg(true); toast("Progression remise à zéro"); render(); }
 function ago(t){ var m=Math.round((Date.now()-t)/60000); return m<1?"à l'instant":m<60?"il y a "+m+" min":"il y a "+Math.round(m/60)+" h"; }
 function syncPanel(){ var c=GH.cfg; return el("div",{class:"card stack-s",id:"sync"},el("div",{class:"row"},icon("lock",18),el("h3",{text:"Synchro privée"})),
   el("p",{class:"small "+(GH.state==="err"?"bad-t":"muted"),text:GH.state==="err"?"Erreur : "+GH.err:GH.state==="sync"?"Synchronisation…":(GH.last?"À jour · "+ago(GH.last):"Active")}),
