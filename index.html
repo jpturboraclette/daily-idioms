@@ -442,15 +442,12 @@ body.focus-mode .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 @media (max-width:380px){.kpis.three{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.moonbox{width:80px;height:80px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* iPhone Duo plié : barre d'état en îlot en haut à droite. Pleine largeur, seul ce coin est réservé. */
-#sidecap{display:none}
-body.side-r #sidecap,body.side-l #sidecap{display:block;position:fixed;top:0;width:calc(var(--side-inset,0px) + 12px);height:172px;z-index:29;pointer-events:none;
-  background:rgba(10,11,16,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)}
-body.side-r #sidecap{right:0;border-bottom-left-radius:22px}body.side-l #sidecap{left:0;border-bottom-right-radius:22px}
 body.side-r #app{padding-right:16px}
 body.side-l #app{padding-left:16px}
 body.side-r .page-head,body.side-r .topbar{padding-right:var(--side-inset,0px)}
 body.side-l .page-head,body.side-l .topbar{padding-left:var(--side-inset,0px)}
 body.side-r .page-head,body.side-l .page-head{min-height:136px}
+body.side-r .topline,body.side-l .topline{flex-direction:column-reverse;align-items:flex-start;justify-content:flex-end;gap:12px}
 body.side-r .topbar,body.side-l .topbar{margin-bottom:88px}
 </style>
 </head>
@@ -460,11 +457,10 @@ body.side-r .topbar,body.side-l .topbar{margin-bottom:88px}
 <div id="sheet-root"></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <canvas id="fx" aria-hidden="true"></canvas>
-<div id="sidecap" aria-hidden="true"></div>
 <script>
 (function(){
 "use strict";
-var $app=document.getElementById("app"); var APP_V="22";
+var $app=document.getElementById("app"); var APP_V="24";
 var TYPES={phrase:"Phrase clé",idiom:"Idiom",phrasal:"Phrasal verb",expression:"Expression",pro:"Jargon pro",vocab:"Vocabulaire",slang:"Slang"};
 var SITS=[
  {k:"meeting",l:"Conduire une réunion",g:"work"},{k:"feedback",l:"Donner du feedback",g:"work"},{k:"align",l:"Convaincre & décider",g:"work"},
