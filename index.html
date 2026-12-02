@@ -464,7 +464,7 @@ body.side-r .topbar,body.side-l .topbar{margin-bottom:88px}
 <script>
 (function(){
 "use strict";
-var $app=document.getElementById("app"); var APP_V="21";
+var $app=document.getElementById("app"); var APP_V="22";
 var TYPES={phrase:"Phrase clé",idiom:"Idiom",phrasal:"Phrasal verb",expression:"Expression",pro:"Jargon pro",vocab:"Vocabulaire",slang:"Slang"};
 var SITS=[
  {k:"meeting",l:"Conduire une réunion",g:"work"},{k:"feedback",l:"Donner du feedback",g:"work"},{k:"align",l:"Convaincre & décider",g:"work"},
@@ -1194,7 +1194,8 @@ function viewGames(){ var L=learnedIds().length;
   var rule=el("p",{class:"xs muted",text:"Bonne réponse : le mot gagne de l'XP (1 par jour) et revient de moins en moins souvent, jusqu'à tous les 3 mois. Erreur : il perd un niveau et revient vite."});
   return el("div",{class:"stack"},head,sel,el("div",{class:"two"},el("div",{class:"stack"},mix,rule),el("div",{class:"stack"},el("span",{class:"eyebrow",text:"Chrono"}),el("div",{class:"grid2"},arcade),el("span",{class:"eyebrow",text:"Ou choisis un jeu"}),el("div",{class:"grid2"},tiles)))); }
 function slug(t){ return (String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60)||"mot")+"-"+Math.random().toString(36).slice(2,6); }
-function guessType(t){ t=t.trim(); if(t.split(/\s+/).length>=4) return "phrase"; if(t.indexOf(" ")<0) return "vocab"; if(/^(to )?\w+ (up|out|off|down|in|on|over|through|away|back|around|into|after|for|across)\b/i.test(t)) return "phrasal"; return "expression"; }
+function isSentence(t){ t=String(t).trim(); return /[.?!…]$/.test(t)||/^(i|i'm|i've|i'll|i'd|we|we're|we've|we'll|you|you're|you've|it|it's|that's|this is|there's|here's|let's|let me|thanks|thank|sorry|how|what|why|when|where|who|can|could|would|should|do|does|did|is|are|was|were|happy to|glad|great to|love to|no worries|sounds|looks|congrats|congratulations|cheers|see you|talk soon|hope|looking forward|just|sure|totally|absolutely|hey|hi|hello|good morning|quick question|my bad|your call|any|anyway|all good|not sure|nice to|welcome)\b/i.test(t); }
+function guessType(t){ t=String(t).trim(); if(isSentence(t)) return "phrase"; if(t.indexOf(" ")<0) return "vocab"; if(/^(to )?\w+ (up|out|off|down|in|on|over|through|away|back|around|into|after|for|across)\b/i.test(t)) return "phrasal"; return "expression"; }
 function parseBulk(txt,sit){ var out=[]; txt.split(/\r?\n/).forEach(function(line){ line=line.replace(/^\s*(?:[-*+]|\d+[.)])\s+(?:\[[ xX]\]\s+)?/,"").replace(/\*\*|__|`/g,"").trim(); if(!line||line.charAt(0)==="#") return;
   var parts=line.split(/\s*(?:\||\t|::)\s*/); if(parts.length<2) parts=line.split(/\s+[-–—=:]\s+|\s*[–—]\s*/); if(parts.length<2) return;
   var term=parts[0].trim(),meaning=parts[1].trim(); if(!term||!meaning) return; var ty=guessType(term); var ex=(parts[2]||"").trim();
@@ -1223,7 +1224,7 @@ function selectEl(name,opts,val,id){ var s=el("select",{class:"select",name:name
 function sitOptions(){ return SITS.map(function(x){ return [x.k,x.l]; }); }
 function wordForm(w,inSheet){ var isNew=!w; w=w||{}; var sid=w.id||"new"; var defSit=isNew?(S.prog.settings.sit||"daily"):sitsOf(w)[0];
   var f=el("form",{class:"stack",onsubmit:async function(e){ e.preventDefault(); var fd=new FormData(f); function g(k){ return String(fd.get(k)||"").trim(); }
-      var ty=g("type")||"expression"; var data={term:g("term"),meaning:g("meaning"),type:ty,sit:[g("sit")||"daily"],register:g("register"),definition:g("definition"),example:g("example")||(ty==="phrase"?g("term"):""),blank:g("blank"),scene:g("scene"),note:g("note"),cat:g("pcat")};
+      var ty=g("type")||"auto"; if(ty==="auto") ty=guessType(g("term")); var data={term:g("term"),meaning:g("meaning"),type:ty,sit:[g("sit")||"daily"],register:g("register"),definition:g("definition"),example:g("example")||(ty==="phrase"?g("term"):""),blank:g("blank"),scene:g("scene"),note:g("note"),cat:g("pcat")};
       if(!data.term||!data.meaning){ toast("Il faut au moins l'expression et son sens"); return; }
       if(data.blank&&data.example&&data.example.indexOf(data.blank)<0){ toast("La partie à masquer doit apparaître telle quelle dans l'exemple"); return; }
       ["register","blank","scene","note","definition","cat"].forEach(function(k){ if(!data[k]) delete data[k]; });
@@ -1231,7 +1232,7 @@ function wordForm(w,inSheet){ var isNew=!w; w=w||{}; var sid=w.id||"new"; var de
       if(isNew){ var ok=await saveWords([data]); btn.disabled=false; if(ok){ if(inSheet) closeSheet(); else f.reset(); } } else { var ok2=await updateWord(w,data); btn.disabled=false; if(ok2&&inSheet) closeSheet(); } }},
     field("Expression en anglais",el("input",{class:"input",name:"term",id:"f-term-"+sid,required:true,value:w.term||"",autocapitalize:"none",placeholder:"move the needle"})),
     field("Sens en français",el("input",{class:"input",name:"meaning",id:"f-meaning-"+sid,required:true,value:w.meaning||"",placeholder:"avoir un vrai impact"})),
-    el("div",{class:"grid3"},field("Situation",selectEl("sit",sitOptions(),defSit,sid)),field("Type",selectEl("type",Object.entries(TYPES),w.type||"expression",sid))),
+    el("div",{class:"grid3"},field("Situation",selectEl("sit",sitOptions(),defSit,sid)),field("Type",selectEl("type",(w.type?[]:[["auto","Automatique"]]).concat(Object.entries(TYPES)),w.type||"auto",sid))),
     field("Phrase d'exemple (facultatif)",el("input",{class:"input",name:"example",id:"f-ex-"+sid,value:exampleOf(w)||"",placeholder:"That campaign didn't move the needle."})),
     el("details",{class:"more",open:(!isNew&&!inSheet&&(w.definition||w.scene||w.note))?true:null},el("summary",{text:"Plus d'options"}),el("div",{class:"stack",style:"margin-top:10px"},
       field("Registre",selectEl("register",[["","—"]].concat(Object.keys(REG).map(function(k){ return [k,REG[k].label]; })),w.register||"",sid)),
