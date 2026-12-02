@@ -49,7 +49,7 @@ h1{font-size:clamp(1.7rem,7vw,2.25rem);font-weight:700}
 h2{font-size:1.22rem;font-weight:700}
 h3{font-size:1.02rem;font-weight:600}
 p{margin:0}
-#app{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 18px) max(16px,env(safe-area-inset-right,0px)) calc(118px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+#app{overflow-x:clip;max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 18px) max(16px,env(safe-area-inset-right,0px)) calc(118px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 body.focus-mode #app{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
 body.sheet-open{overflow:hidden}
 .stack{display:flex;flex-direction:column;gap:16px;min-width:0}
@@ -316,6 +316,10 @@ body.has-dock #app{padding-bottom:calc(260px + env(safe-area-inset-bottom,0px))}
 .pdot.on{outline:2px solid var(--ink);outline-offset:2px}
 .pdot.sm{width:22px;height:22px}
 .pcfilter{gap:8px;align-items:center}
+.swopts{gap:8px;max-width:520px;width:100%;margin:0 auto}
+.fr-front{font-family:var(--f-display);font-size:clamp(1.35rem,5.6vw,1.8rem);font-weight:600;line-height:1.25;color:var(--ink)}
+.scard.revealed .face-front.fr-front{font-size:1rem;color:var(--muted);font-weight:500}
+.en-back{margin:0}
 .pb-addrow{padding:8px 10px}.pb-add{background:transparent;border-style:dashed}
 .briefcard{min-height:50vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:18px;background:linear-gradient(180deg,#1A1E29,#141720)}
 .brief-term{font-family:var(--f-display);font-weight:700;font-size:clamp(1.6rem,7.5vw,2.5rem);line-height:1.2;color:var(--ink);overflow-wrap:anywhere}
@@ -342,10 +346,10 @@ body.has-dock #app{padding-bottom:calc(260px + env(safe-area-inset-bottom,0px))}
 .amoon{position:absolute;left:50%;width:62px;height:62px;margin-left:-31px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE8BC,#FFB547 60%,#F59E2E);box-shadow:0 0 30px 6px rgba(255,181,71,.45);transition:bottom .12s linear}
 .horizon{position:absolute;left:0;right:0;bottom:0;height:12%;background:linear-gradient(180deg,rgba(255,90,71,0),rgba(255,90,71,.25));border-top:1px solid rgba(255,90,71,.35)}
 .asky.danger{border-color:rgba(255,90,71,.6)}.asky.danger .horizon{height:22%;background:linear-gradient(180deg,rgba(255,90,71,0),rgba(255,90,71,.5))}.asky.danger .amoon{background:radial-gradient(circle at 35% 30%,#FFB4A0,#FF5A47 65%);box-shadow:0 0 30px 6px rgba(255,90,71,.5)}
-.cbubs{position:absolute;top:0;bottom:0;right:-6px;display:flex;flex-direction:column;justify-content:space-evenly;align-items:flex-end;pointer-events:none;z-index:6}
+.cbubs{position:absolute;top:0;bottom:0;right:2px;display:flex;flex-direction:column;justify-content:space-evenly;align-items:flex-end;pointer-events:none;z-index:6}
 .cbub{--bc:var(--mint);--glow:rgba(52,211,153,.32);width:84px;height:84px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;padding:4px;
   background:rgba(16,18,26,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:2px solid var(--bc);color:var(--bc);
-  opacity:0;transform:translateX(46px) scale(.4);transition:transform .42s cubic-bezier(.34,1.56,.64,1),opacity .22s ease,box-shadow .2s,background .18s,color .18s}
+  opacity:0;transform:translateX(14px) scale(.4);transition:transform .42s cubic-bezier(.34,1.56,.64,1),opacity .22s ease,box-shadow .2s,background .18s,color .18s}
 .cbub b{font-family:var(--f-display);font-size:.82rem;line-height:1.1}
 .cbub span{font-size:.6rem;font-weight:700;opacity:.85;line-height:1.15}
 .cbubs.on .cbub{opacity:1;transform:none}
@@ -460,7 +464,7 @@ body.side-r .topbar,body.side-l .topbar{margin-bottom:88px}
 <script>
 (function(){
 "use strict";
-var $app=document.getElementById("app"); var APP_V="19";
+var $app=document.getElementById("app"); var APP_V="20";
 var TYPES={phrase:"Phrase clé",idiom:"Idiom",phrasal:"Phrasal verb",expression:"Expression",pro:"Jargon pro",vocab:"Vocabulaire",slang:"Slang"};
 var SITS=[
  {k:"meeting",l:"Conduire une réunion",g:"work"},{k:"feedback",l:"Donner du feedback",g:"work"},{k:"align",l:"Convaincre & décider",g:"work"},
@@ -815,7 +819,7 @@ function start(kind,o){ o=o||{}; if(!S.loaded) return; var per=S.prog.settings.p
     s.newIds=N; s.steps=N.map(function(id){ return {t:"learn",id:id}; });
     if(s.daily){ var dr=dayRec(); if(!dr.started){ dr.started=true; saveProg(); } } }
   else { var pool=o.ids&&o.ids.length?uniq(o.ids).filter(function(id){ return byId(id)&&card(id); }):gamePool(o.sit); var ids,steps;
-    if(kind==="flash"){ ids=pool.filter(isDue).sort(function(a,b){ return card(a).due.localeCompare(card(b).due); }); if(!ids.length) ids=prioritize(pool).slice(0,10); ids=ids.slice(0,30);
+    if(kind==="flash"){ pool=pool.filter(function(id){ return kindOk(byId(id)); }); ids=pool.filter(isDue).sort(function(a,b){ return card(a).due.localeCompare(card(b).due); }); if(!ids.length) ids=prioritize(pool).slice(0,10); ids=ids.slice(0,30);
       if(!ids.length){ toast("Valide d'abord quelques mots"); return; } steps=ids.map(function(id){ return {t:"flash",id:id,shown:false}; }); }
     else if(kind==="game"){ ids=prioritize(pool.filter(function(id){ return gameOk(id,o.type); })).slice(0,o.type==="match"?15:10);
       if(ids.length<3){ toast("Valide au moins 3 mots compatibles avec ce jeu"); return; } steps=buildGame(o.type,ids,uniq(ids.concat(learnedIds()))); }
@@ -877,7 +881,15 @@ function queued(id){ return (S.prog.queue[id]||0)>0; }
 function qSet(id,on){ S.prog.queue[id]=on?Date.now():-Date.now(); }
 function queueIds(){ return Object.keys(S.prog.queue).filter(function(id){ return queued(id)&&!card(id)&&byId(id); }).sort(function(a,b){ return S.prog.queue[a]-S.prog.queue[b]; }); }
 function unsorted(sit){ return S.words.filter(function(w){ return (!sit||inSit(w,sit))&&!card(w.id)&&!queued(w.id); }); }
-function swipeWords(sit){ var t=today(); return S.words.filter(function(w){ if(sit&&!inSit(w,sit)) return false; var c=card(w.id); return c?!!(c.due&&c.due<=t):!queued(w.id); }); }
+function kindOk(w){ var k=(S.prog&&S.prog.settings.skind)||"all"; return !w||k==="all"||(k==="phrase"?w.type==="phrase":w.type!=="phrase"); }
+function frMode(){ return (S.prog&&S.prog.settings.sdir)==="fr"; }
+function revOpts(onKind){ var st=S.prog.settings,sd=st.sdir||"en",sk=st.skind||"all"; function set(k,v,fn){ st[k]=v; st.ts=Date.now(); saveProg(); fn(); }
+  return el("div",{class:"row between swopts"},
+    el("div",{class:"seg compact",role:"group","aria-label":"Sens de la carte"},[["en","EN → FR"],["fr","FR → EN"]].map(function(o){ var on=sd===o[0];
+      return el("button",{type:"button",id:"rev-dir-"+o[0],class:on?"on":"","aria-pressed":on?"true":"false",onclick:function(){ if(!on) set("sdir",o[0],function(){ if(S.swipe) S.swipe.revealed=false; render(); }); }},o[1]); })),
+    el("div",{class:"seg compact",role:"group","aria-label":"Phrases ou mots"},[["all","Tout"],["phrase","Phrases"],["word","Mots"]].map(function(o){ var on=sk===o[0];
+      return el("button",{type:"button",id:"rev-kind-"+o[0],class:on?"on":"","aria-pressed":on?"true":"false",onclick:function(){ if(!on) set("skind",o[0],function(){ onKind(sk); }); }},o[1]); }))); }
+function swipeWords(sit){ var t=today(); return S.words.filter(function(w){ if(sit&&!inSit(w,sit)) return false; if(!kindOk(w)) return false; var c=card(w.id); return c?!!(c.due&&c.due<=t):!queued(w.id); }); }
 function swipeDeck(sit){ return shuffle(swipeWords(sit)).map(function(w){ return w.id; }); }
 function swipeShuffle(){ var sw=S.swipe; if(!sw) return; sw.deck=sw.deck.slice(0,sw.i).concat(shuffle(sw.deck.slice(sw.i))); sw.enter=true; sw.revealed=false; sfx("tick"); toast("Ordre mélangé"); render(); }
 function startSwipe(o){ o=o||{}; var prev=S.swipe; var sit=o.sit!=null?o.sit:(prev?prev.sit:""); var from=o.from||(prev&&prev.from)||(S.tab==="games"?"games":"home");
@@ -991,9 +1003,9 @@ function sitSelect(id,value,onchange,allLabel,countFn){ if(countFn===undefined) 
       return el("optgroup",{label:SIT_GROUPS[g]},opts.map(function(x){ return el("option",{value:x.k},x.l+(countFn?" · "+countFn(x.k):"")); })); }));
   s.value=value||""; return s; }
 function delBtn(id){ return el("button",{class:"iconbtn danger",type:"button","data-del":id,"aria-label":"Supprimer ce mot",title:"Supprimer",onclick:function(e){ e.stopPropagation(); openSheet("delete",{id:id}); }},icon("trash",16)); }
-function cardInfo(w){ var c=card(w.id); var reg=REG[w.register]; var ex=exampleOf(w); var sc=successOf(c);
+function cardInfo(w,fr){ var c=card(w.id); var reg=REG[w.register]; var ex=exampleOf(w); var sc=successOf(c);
   function row(k,v){ return v?[el("span",{class:"k",text:k}),v]:null; }
-  return el("div",{class:"face-back stack-s"},el("p",{class:"prompt-fr",text:w.meaning}),w.definition?el("p",{class:"small muted",text:w.definition}):null,
+  return el("div",{class:"face-back stack-s"},fr?el("div",{class:"row between nowrap"},el("p",{class:"bigterm en-back"+(w.type==="phrase"?" phrase":""),text:w.term}),sayBtn(w.term,"")):el("p",{class:"prompt-fr",text:w.meaning}),w.definition?el("p",{class:"small muted",text:w.definition}):null,
     ex?el("p",{class:"example small"},highlight(ex,blankOf(w))):null,
     el("div",{class:"sinfo"},row("Catégories",el("div",{class:"chips-w"},sitsOf(w).map(function(k){ return el("span",{class:"chip",text:sitLabel(k)}); }))),
       row("Type",el("span",{text:TYPES[w.type]||"Mot"})),row("Registre",reg?el("span",{text:reg.label}):null),
@@ -1066,7 +1078,10 @@ function stepScramble(st){ var w=byId(st.id); var toks=tokensOf(w); var done=st.
     [done?null:pool,done?feedback(st,{answer:w.example||w.term,hideWord:ph}):el("div",{class:"row nowrap"},el("button",{class:"btn",id:"btn-check",type:"button",disabled:!full,onclick:function(){ checkScramble(st); }},"Vérifier"),
       el("button",{class:"btn sec",type:"button",style:"width:auto",disabled:!st.placed.length,onclick:function(){ st.placed=[]; render(); }},"Effacer"))]); }
 function stepFlash(st,s){ var w=byId(st.id); var F=s.steps.filter(function(x){ return x.t==="flash"; }); var n=F.indexOf(st)+1; var head=stepHead("Cartes · "+n+" sur "+F.length);
-  if(!st.shown) return el("div",{class:"stack"},head,el("button",{class:"card flashcard",type:"button",onclick:function(){ st.shown=true; render(); }},el("span",{class:"chip moon",text:TYPES[w.type]||"Mot"}),el("div",{class:"bigterm"+(w.type==="phrase"?" phrase":""),text:w.term}),el("span",{class:"small muted",text:"Dis le sens dans ta tête, puis touche la carte."})),
+  var opts=n===1?revOpts(function(prev){ var before=S.session; start("flash",{sit:s.sit,ids:s.srcIds});
+    if(S.session===before){ S.prog.settings.skind=prev; toast(S.prog.settings.skind===prev?"Aucune carte de ce type à revoir pour l'instant":""); render(); } }):null;
+  if(!st.shown) return el("div",{class:"stack"},head,opts,el("button",{class:"card flashcard",type:"button",onclick:function(){ st.shown=true; render(); }},el("span",{class:"chip moon",text:TYPES[w.type]||"Mot"}),
+      frMode()?el("p",{class:"fr-front",text:w.meaning}):el("div",{class:"bigterm"+(w.type==="phrase"?" phrase":""),text:w.term}),el("span",{class:"small muted",text:frMode()?"Dis-le en anglais dans ta tête, puis touche la carte.":"Dis le sens dans ta tête, puis touche la carte."})),
     el("button",{class:"btn",id:"btn-next",type:"button",onclick:function(){ st.shown=true; render(); }},"Retourner la carte"));
   var G=[["again","À revoir"],["hard","Difficile"],["good","Bien"],["easy","Facile"]];
   return el("div",{class:"stack"},head,wordCard(w),el("p",{class:"xs muted",text:"Note-toi honnêtement : c'est ce qui règle quand la carte reviendra."}),
@@ -1588,21 +1603,21 @@ function viewSwipe(){ var sw=S.swipe; if(!sw){ S.tab="home"; return viewHome(); 
     el("button",{class:"iconbtn",id:"sw-shuffle",type:"button","aria-label":"Mélanger l'ordre",title:"Mélanger",disabled:left<2,onclick:swipeShuffle},icon("shuffle",16)),
     el("span",{class:"xs muted",style:"flex:none",text:String(left)}));
   var id=sw.deck[sw.i];
-  if(!id) return el("div",{class:"stack","data-step":"swipe-empty"},top,filters,el("div",{class:"card stack"},el("h2",{text:"Tout est trié ici"}),
+  if(!id) return el("div",{class:"stack","data-step":"swipe-empty"},top,filters,revOpts(function(){ startSwipe({sit:sw.sit,from:sw.from}); }),el("div",{class:"card stack"},el("h2",{text:"Tout est trié ici"}),
     el("p",{class:"muted",text:"Il n'y a plus de nouveaux mots dans cette sélection. Choisis une autre situation, ou ajoute des mots avec +."}),el("button",{class:"btn sec",type:"button",onclick:leaveSwipe},"Retour")));
   var w=byId(id); var reg=REG[w.register]; var ex=exampleOf(w); var enter=sw.enter; sw.enter=false; var kc=card(id);
   var cardEl=el("div",{class:"scard top"+(enter?" enter":"")+(sw.revealed?" revealed":""),id:"swipe-card",role:"group","aria-label":"Carte : "+w.term},
     el("span",{class:"stamp yes",text:kc?"+1 XP":"JE CONNAIS"}),el("span",{class:"stamp no",text:kc?"À REVOIR":"À APPRENDRE"}),
     el("div",{class:"row between nowrap"},el("div",{class:"row"},kc?el("span",{class:"chip sky",text:"Révision · niv. "+lvlOf(kc)}):el("span",{class:"chip moon",text:"Nouveau"}),el("span",{class:"chip",text:TYPES[w.type]||"Mot"})),
-      el("div",{class:"row nowrap",style:"gap:6px"},delBtn(w.id),editBtn(w.id),sayBtn(w.term,""))),
-    el("div",{class:"bigterm"+(w.type==="phrase"?" phrase":""),text:w.term}),
-    cardInfo(w),
-    el("p",{class:"face-hint small muted",text:"Touche la carte pour voir le sens et les infos"}));
+      el("div",{class:"row nowrap",style:"gap:6px"},delBtn(w.id),editBtn(w.id),frMode()?null:sayBtn(w.term,""))),
+    frMode()?el("p",{class:"fr-front face-front",text:w.meaning}):el("div",{class:"bigterm face-front"+(w.type==="phrase"?" phrase":""),text:w.term}),
+    cardInfo(w,frMode()),
+    el("p",{class:"face-hint small muted",text:frMode()?"Dis-le en anglais, puis touche la carte":"Touche la carte pour voir le sens et les infos"}));
   swipeable(cardEl);
   var bubbles=el("div",{class:"cbubs","aria-hidden":"true"},BUB.map(function(b){ return el("div",{class:"cbub b-"+b[0],"data-g":b[0]},el("b",{text:b[1]}),el("span",{text:bubbleSub(b[0],!!kc)})); }));
   var stage=el("div",{class:"swipe-stage"},left>2?el("div",{class:"scard back2","aria-hidden":"true"}):null,left>1?el("div",{class:"scard back1","aria-hidden":"true"}):null,cardEl,bubbles);
   var last=sw.last&&byId(sw.last.id);
-  return el("div",{class:"stack","data-step":"swipe"},top,filters,stage,
+  return el("div",{class:"stack","data-step":"swipe"},top,filters,revOpts(function(){ startSwipe({sit:sw.sit,from:sw.from}); }),stage,
     el("div",{class:"swipe-hint"},el("span",{class:"bad-t",text:kc?"← À revoir":"← À apprendre"}),el("span",{class:"good-t",text:"Je connais → dans une bulle"})),
     el("div",{class:"swipe-btns"},el("button",{class:"rbtn no",id:"sw-no",type:"button","aria-label":"Je ne connais pas",onclick:function(){ swipeBtn(-1); }},icon("x",30)),
       el("button",{class:"rbtn undo",id:"sw-undo",type:"button","aria-label":"Annuler la dernière carte",disabled:!sw.hist.length,onclick:swipeUndo},icon("replay",20)),
