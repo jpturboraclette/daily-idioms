@@ -494,6 +494,39 @@ body.focus-mode .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 .ar-src{display:flex;align-items:center;gap:7px;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:6px;border-top:1px solid var(--line-2)}
 .ar-src.sug{margin-top:4px}
 .ar-sec p+p{margin-top:8px}
+
+.ar-tight{gap:12px}
+.ar-head{display:flex;flex-direction:column;gap:6px}
+.ar-head-row{display:flex;align-items:center;gap:8px}
+.ar-pager{flex:1;min-width:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.ar-pager::-webkit-scrollbar{display:none}
+.ar-pg{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:0 4px;min-width:0}
+.ar-pg-row{display:flex;align-items:center;gap:6px;min-width:0}
+.ar-pg h1{font-size:1.45rem;line-height:1.1;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
+.ar-pg-sub{font-size:.78rem;color:var(--muted)}
+.ar-pg .ar-pname{padding:7px 10px}
+.ar-ib{flex:none;width:36px;height:36px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--ink);display:grid;place-items:center;padding:0;font-weight:700;font-size:.78rem}
+.ar-ib.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ar-ib.danger{width:auto;padding:0 10px;color:#fff;background:#C8333A;border-color:#C8333A}
+.ar-pg-row .ar-ib{width:30px;height:30px;border-radius:10px}
+.ar-lang{flex:none;height:36px;min-width:44px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--ink);font-weight:800;font-size:.8rem;letter-spacing:.06em}
+.ar-dots{display:flex;justify-content:center;gap:6px;align-items:center;min-height:12px}
+.ar-dt{width:7px;height:7px;border-radius:50%;border:0;padding:0;background:var(--surface-3);transition:width .2s}
+.ar-dt.on{width:20px;border-radius:5px;background:#E9B341}
+.ar-dt.learn.on{background:var(--mint)}
+.ar-dt.add{width:14px;height:14px;font-size:.7rem;line-height:14px;color:var(--muted);background:transparent;border:1px solid var(--line-2)}
+.ar-dt.add.on{width:14px;color:var(--bg);background:var(--ink)}
+.ar-tools{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ar-filt{display:inline-flex;align-items:center;gap:7px;min-width:0;height:36px;padding:0 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--ink-2);font-size:.84rem;font-weight:600}
+.ar-filt span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ar-filt.on{border-color:var(--fc,var(--ink));color:var(--ink)}
+.ar-filt.open .ic:last-child{transform:rotate(180deg)}
+.ar-fpanel{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:16px;background:var(--surface);border:1px solid var(--line-2)}
+.ar-famgrid{display:flex;flex-wrap:wrap;gap:6px}
+.ar-famgrid .fchip i{width:9px;height:9px;border-radius:50%;background:var(--fc)}
+.ar-seg.gap{margin-left:4px}
+.ar-rail{padding:4px 0 2px}
+@media (max-width:959px){ .tabs{transition:transform .28s cubic-bezier(.2,.8,.2,1)} body.ar-page .tabs{transform:translate(-50%,calc(100% + 40px))} body.ar-page.ar-dock-show .tabs{transform:translateX(-50%)} }
 .ar-artbox{flex:1 1 0;min-height:0;position:relative}
 .ar-title{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px}
 .ar-stamp.save{color:#E9B341}.ar-stamp.pass{color:var(--muted)}
@@ -624,6 +657,10 @@ var IC={
  equal:'<path d="M5 9h14M5 15h14"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
  moonup:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',tone:'<circle cx="12" cy="12" r="9"/><path d="M12 3a4.5 4.5 0 0 1 0 9 4.5 4.5 0 0 0 0 9"/>',
  arch:'<rect x="3" y="5" width="12" height="16" rx="2"/><path d="M9 3h10a2 2 0 0 1 2 2v12"/><path d="M9 10.5l1 2 2 .3-1.5 1.4.4 2L9 15.2l-1.9 1 .4-2L6 12.8l2-.3z"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+ filter:'<path d="M3 5h18l-7 8v6l-4-2v-4z"/>',
+ grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+ card1:'<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6"/>',
  game:'<rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v3.5M5.75 12.25h3.5M15.5 11.5h.01M18 13.5h.01"/>'};
 
 var S={words:[],byId:new Map(),prog:null,loaded:false,tab:"home",session:null,sprint:null,swipe:null,lastWords:[],sheet:null,guide:null,guideText:new Map(),
@@ -1891,8 +1928,8 @@ var AROWS=[
 var ARCH=AROWS.map(function(r){ function sp(s){ var p=s.split('|'); return {d:p[0],t:p[1],s:p[2],c:p[3]}; } return {n:r[0],f:r[1],fd:!!r[2],fr:sp(r[3]),en:sp(r[4]),x:r[5]}; });
 var ABY=new Map(ARCH.map(function(a){ return [a.n,a]; }));
 var LT={
- fr:{title:`Archétypes`,eyebrow:`Archetypes in Branding · 60 cartes`,tap:`Touche pour retourner`,swipe:`Glisse à droite si tu connais, à gauche pour revoir. Clavier : ← → et espace.`,def:`Ce qui le définit`,tone:`Ton`,show:`Le représenter`,ch:`Point faible`,ex:`Exemples du livre`,fund:`Fondamental`,known:`Je connais`,unknown:`À revoir`,all:`Toutes`,todo:`À revoir`,fresh:`Pas vues`,cards:`Cartes`,index:`Index`,shuffle:`Mélanger`,order:`Remettre en ordre`,allFam:`Toutes les familles`,done:`Paquet terminé`,again:`Revoir celles à revoir`,restart:`Recommencer`,empty:`Aucune carte ici pour l'instant.`,flip:`Retourner`,prev:`Carte précédente`,next:`Carte suivante`,knownN:`connues`,todoN:`à revoir`,back:`Jeux`,imgAdd:`Ajouter ma photo de la carte`,imgChange:`Changer l'image`,imgDel:`Retirer l'image`,imgBulk:`Importer mes images`,imgHelp:`Choisis le fichier .zip des cartes, ou plusieurs images nommées comme l'archétype (Hero.png, Sage.png…). Les images restent sur cet appareil.`,imgWait:`Import en cours…`,imgGh:`Recharger les images depuis GitHub`,imgHelpGh:`Les images viennent de ton dépôt privé (dossier archetypes) et se chargent seules sur chaque appareil connecté. Tu peux aussi importer les tiennes.`,imgOk:`Image ajoutée`,imgErr:`Impossible d'enregistrer l'image`,imgN:`images ajoutées`,imgMiss:`fichiers non reconnus`,learn:`Apprendre`,proj:`Projet`,save:`Enregistrer`,savedOne:`Enregistrée`,pass:`Passer`,saved:`Enregistrées`,savedN:`enregistrées`,passedN:`passées`,swipeP:`Glisse à droite pour enregistrer, à gauche pour passer. Clavier : ← → et espace.`,newProj:`Nouveau projet`,projName:`Nom du projet (ex. DLC printemps)`,create:`Créer`,cancel:`Annuler`,sum:`En bref`,str:`Forces`,chB:`Défis`,desc:`Description`,exB:`Exemples`,bookSrc:`Texte du livre (en anglais)`,sugg:`Pistes perso · pas dans le livre`,rename:`Renommer`,okName:`OK`,delProj:`Supprimer ce projet`,delConfirm:`Oui, supprimer ce projet`,resetProj:`Remettre ce projet à zéro`,resetConfirm:`Oui, tout effacer pour ce projet`,mySaved:`Archétypes enregistrés`,noneSaved:`Aucun archétype enregistré pour l'instant.`,seeSaved:`Revoir mes enregistrées en cartes`,reviewAll:`Repasser toutes les cartes`,projHelp:`Passe les cartes et garde celles qui collent à ton projet. Tu retrouves ta sélection à la fin.`},
- en:{title:`Archetypes`,eyebrow:`Archetypes in Branding · 60 cards`,tap:`Tap to flip`,swipe:`Swipe right if you know it, left to review. Keyboard: ← → and space.`,def:`What defines it`,tone:`Tone`,show:`How to show it`,ch:`Challenge`,ex:`Examples from the book`,fund:`Fundamental`,known:`I know it`,unknown:`Review`,all:`All`,todo:`To review`,fresh:`Not seen`,cards:`Cards`,index:`Index`,shuffle:`Shuffle`,order:`Back to order`,allFam:`All families`,done:`Deck complete`,again:`Review the ones I missed`,restart:`Start over`,empty:`No cards here yet.`,flip:`Flip`,prev:`Previous card`,next:`Next card`,knownN:`known`,todoN:`to review`,back:`Games`,imgAdd:`Add my photo of the card`,imgChange:`Change image`,imgDel:`Remove image`,imgBulk:`Import my images`,imgHelp:`Pick the cards' .zip file, or several images named after the archetype (Hero.png, Sage.png…). Images stay on this device.`,imgWait:`Importing…`,imgGh:`Reload images from GitHub`,imgHelpGh:`Images come from your private repo (archetypes folder) and load automatically on each connected device. You can also import your own.`,imgOk:`Image added`,imgErr:`Couldn't save the image`,imgN:`images added`,imgMiss:`files not recognised`,learn:`Learn`,proj:`Project`,save:`Save`,savedOne:`Saved`,pass:`Skip`,saved:`Saved`,savedN:`saved`,passedN:`skipped`,swipeP:`Swipe right to save, left to skip. Keyboard: ← → and space.`,newProj:`New project`,projName:`Project name (e.g. spring DLC)`,create:`Create`,cancel:`Cancel`,sum:`In short`,str:`Strengths`,chB:`Challenges`,desc:`Description`,exB:`Examples`,bookSrc:`From the book`,sugg:`Personal suggestions · not from the book`,rename:`Rename`,okName:`OK`,delProj:`Delete this project`,delConfirm:`Yes, delete this project`,resetProj:`Reset this project`,resetConfirm:`Yes, clear this project`,mySaved:`Saved archetypes`,noneSaved:`No archetype saved yet.`,seeSaved:`Review my saved cards`,reviewAll:`Go through all cards again`,projHelp:`Go through the cards and keep the ones that fit your project. Your selection is waiting at the end.`}};
+ fr:{title:`Archétypes`,eyebrow:`Archetypes in Branding · 60 cartes`,tap:`Touche pour retourner`,swipe:`Glisse à droite si tu connais, à gauche pour revoir. Clavier : ← → et espace.`,def:`Ce qui le définit`,tone:`Ton`,show:`Le représenter`,ch:`Point faible`,ex:`Exemples du livre`,fund:`Fondamental`,known:`Je connais`,unknown:`À revoir`,all:`Toutes`,todo:`À revoir`,fresh:`Pas vues`,cards:`Cartes`,index:`Index`,shuffle:`Mélanger`,order:`Remettre en ordre`,allFam:`Toutes les familles`,done:`Paquet terminé`,again:`Revoir celles à revoir`,restart:`Recommencer`,empty:`Aucune carte ici pour l'instant.`,flip:`Retourner`,prev:`Carte précédente`,next:`Carte suivante`,knownN:`connues`,todoN:`à revoir`,back:`Jeux`,imgAdd:`Ajouter ma photo de la carte`,imgChange:`Changer l'image`,imgDel:`Retirer l'image`,imgBulk:`Importer mes images`,imgHelp:`Choisis le fichier .zip des cartes, ou plusieurs images nommées comme l'archétype (Hero.png, Sage.png…). Les images restent sur cet appareil.`,imgWait:`Import en cours…`,imgGh:`Recharger les images depuis GitHub`,imgHelpGh:`Les images viennent de ton dépôt privé (dossier archetypes) et se chargent seules sur chaque appareil connecté. Tu peux aussi importer les tiennes.`,imgOk:`Image ajoutée`,imgErr:`Impossible d'enregistrer l'image`,imgN:`images ajoutées`,imgMiss:`fichiers non reconnus`,learn:`Apprendre`,proj:`Projet`,save:`Enregistrer`,savedOne:`Enregistrée`,pass:`Passer`,saved:`Enregistrées`,savedN:`enregistrées`,passedN:`passées`,swipeP:`Glisse à droite pour enregistrer, à gauche pour passer. Clavier : ← → et espace.`,newProj:`Nouveau projet`,projName:`Nom du projet (ex. DLC printemps)`,create:`Créer`,cancel:`Annuler`,delOk:`Supprimer`,renameHint:`Renomme ton projet, ou supprime-le avec la corbeille.`,sum:`En bref`,str:`Forces`,chB:`Défis`,desc:`Description`,exB:`Exemples`,bookSrc:`Texte du livre (en anglais)`,sugg:`Pistes perso · pas dans le livre`,rename:`Renommer`,okName:`OK`,delProj:`Supprimer ce projet`,delConfirm:`Oui, supprimer ce projet`,resetProj:`Remettre ce projet à zéro`,resetConfirm:`Oui, tout effacer pour ce projet`,mySaved:`Archétypes enregistrés`,noneSaved:`Aucun archétype enregistré pour l'instant.`,seeSaved:`Revoir mes enregistrées en cartes`,reviewAll:`Repasser toutes les cartes`,projHelp:`Passe les cartes et garde celles qui collent à ton projet. Tu retrouves ta sélection à la fin.`},
+ en:{title:`Archetypes`,eyebrow:`Archetypes in Branding · 60 cards`,tap:`Tap to flip`,swipe:`Swipe right if you know it, left to review. Keyboard: ← → and space.`,def:`What defines it`,tone:`Tone`,show:`How to show it`,ch:`Challenge`,ex:`Examples from the book`,fund:`Fundamental`,known:`I know it`,unknown:`Review`,all:`All`,todo:`To review`,fresh:`Not seen`,cards:`Cards`,index:`Index`,shuffle:`Shuffle`,order:`Back to order`,allFam:`All families`,done:`Deck complete`,again:`Review the ones I missed`,restart:`Start over`,empty:`No cards here yet.`,flip:`Flip`,prev:`Previous card`,next:`Next card`,knownN:`known`,todoN:`to review`,back:`Games`,imgAdd:`Add my photo of the card`,imgChange:`Change image`,imgDel:`Remove image`,imgBulk:`Import my images`,imgHelp:`Pick the cards' .zip file, or several images named after the archetype (Hero.png, Sage.png…). Images stay on this device.`,imgWait:`Importing…`,imgGh:`Reload images from GitHub`,imgHelpGh:`Images come from your private repo (archetypes folder) and load automatically on each connected device. You can also import your own.`,imgOk:`Image added`,imgErr:`Couldn't save the image`,imgN:`images added`,imgMiss:`files not recognised`,learn:`Learn`,proj:`Project`,save:`Save`,savedOne:`Saved`,pass:`Skip`,saved:`Saved`,savedN:`saved`,passedN:`skipped`,swipeP:`Swipe right to save, left to skip. Keyboard: ← → and space.`,newProj:`New project`,projName:`Project name (e.g. spring DLC)`,create:`Create`,cancel:`Cancel`,delOk:`Delete`,renameHint:`Rename your project, or delete it with the bin.`,sum:`In short`,str:`Strengths`,chB:`Challenges`,desc:`Description`,exB:`Examples`,bookSrc:`From the book`,sugg:`Personal suggestions · not from the book`,rename:`Rename`,okName:`OK`,delProj:`Delete this project`,delConfirm:`Yes, delete this project`,resetProj:`Reset this project`,resetConfirm:`Yes, clear this project`,mySaved:`Saved archetypes`,noneSaved:`No archetype saved yet.`,seeSaved:`Review my saved cards`,reviewAll:`Go through all cards again`,projHelp:`Go through the cards and keep the ones that fit your project. Your selection is waiting at the end.`}};
 var AR=(function(){ var v=lsGet('di-arch'); v=(v&&typeof v==='object')?v:{}; var o={lang:v.lang==='en'?'en':'fr',st:v.st||{},kind:v.kind==='proj'?'proj':'learn',projects:Array.isArray(v.projects)?v.projects.filter(function(p){ return p&&p.id; }):[],cur:v.cur||null};
   if(!o.projects.length) o.projects=[{id:'p1',name:o.lang==='fr'?'Mon projet':'My project',st:{}}]; o.projects.forEach(function(p){ p.st=p.st||{}; }); if(!o.projects.some(function(p){ return p.id===o.cur; })) o.cur=o.projects[0].id; return o; })();
 function arSave(){ lsSet('di-arch',AR); }
@@ -1924,7 +1961,12 @@ function arPickMany(){ arFiles(true,async function(raw){ var ok=0,miss=[]; var i
     if(!name){ miss.push(fs[i].name); continue; } try{ await arPutImg(name,await arShrink(fs[i].blob)); ok++; }catch(e){ miss.push(fs[i].name); } }
   render(); toast(ok+' '+LT[AR.lang].imgN+(miss.length?' · '+miss.length+' '+LT[AR.lang].imgMiss:'')); }); }
 function stopP(e){ e.stopPropagation(); }
-S.arch={i:0,flip:false,fam:'all',mode:'all',view:'cards',shuffled:false,ids:null,busy:false,creating:false,renaming:false,confirmDel:false,confirmReset:false};
+S.arch={i:0,flip:false,fam:'all',mode:'all',view:'cards',shuffled:false,ids:null,busy:false,creating:false,renaming:false,addPage:false,filterOpen:false,pgLock:0,pgUser:false,confirmDel:false,confirmReset:false};
+(function(){ var lastY=0,ty=null; function setDock(v){ document.body.classList.toggle('ar-dock-show',v); }
+  window.addEventListener('scroll',function(){ if(S.tab!=='arch') return; var y=window.scrollY; if(y<lastY-6) setDock(true); else if(y>lastY+6) setDock(false); lastY=y; },{passive:true});
+  window.addEventListener('touchstart',function(e){ if(S.tab!=='arch'||!e.touches[0]) return; ty=e.touches[0].clientY; tx=e.touches[0].clientX; },{passive:true});
+  var tx=0; window.addEventListener('touchmove',function(e){ if(S.tab!=='arch'||ty==null||!e.touches[0]) return; var dy=e.touches[0].clientY-ty,dx=e.touches[0].clientX-tx; if(Math.abs(dx)>Math.abs(dy)) return; if(dy>45){ setDock(true); ty=null; } else if(dy<-45){ setDock(false); ty=null; } },{passive:true});
+  window.addEventListener('touchend',function(){ ty=null; },{passive:true}); })();
 function arProj(){ return AR.projects.find(function(p){ return p.id===AR.cur; })||AR.projects[0]; }
 function arStMap(){ return AR.kind==='proj'?arProj().st:AR.st; }
 function archBuild(){ var A=S.arch,M=arStMap(); var ids=ARCH.filter(function(a){ if(A.fam!=='all'&&a.f!==A.fam) return false; var s=M[a.n]; if(A.mode==='todo') return s==='u'; if(A.mode==='saved') return s==='s'; if(A.mode==='fresh') return !s; return true; }).map(function(a){ return a.n; });
@@ -1987,7 +2029,7 @@ function archCard(a,pos,total){ var T=LT[AR.lang],t=a[AR.lang],F=AFAM[a.f],P=AR.
     el('span',{class:'ar-stamp yes'+(P?' save':''),text:P?T.save:T.known}),el('span',{class:'ar-stamp no'+(P?' pass':''),text:P?T.pass:T.unknown}),el('div',{class:'ar-inner'},front,back)); }
 function arTile(id,i,onclick){ var a=ABY.get(id),s=arStMap()[id],T=LT[AR.lang]; var ico=el('span',{}); ico.innerHTML=archSvg(a.f,24,1.8);
   return el('button',{class:'ar-tile',type:'button',style:famStyle(a.f),onclick:onclick},el('div',{class:'row between nowrap'},ico,el('span',{class:'ar-st'+(s?' '+s:''),text:arMark(s)})),AIMG.get(id)?el('img',{class:'thumb',src:AIMG.get(id),alt:''}):null,el('b',{text:a.n}),el('span',{class:'s',text:a.fd?T.fund:AFAM[a.f].n})); }
-function arNewProj(name){ var n=(name||'').trim()||((AR.lang==='fr'?'Projet ':'Project ')+(AR.projects.length+1)); var p={id:'p'+Date.now().toString(36),name:n.slice(0,40),st:{}}; AR.projects.push(p); AR.cur=p.id; AR.kind='proj'; S.arch.mode='all'; S.arch.creating=false; arSave(); archBuild(); render(); }
+function arNewProj(name){ var n=(name||'').trim()||((AR.lang==='fr'?'Projet ':'Project ')+(AR.projects.length+1)); var p={id:'p'+Date.now().toString(36),name:n.slice(0,40),st:{}}; AR.projects.push(p); AR.cur=p.id; AR.kind='proj'; S.arch.mode='all'; S.arch.creating=false; S.arch.addPage=false; arSave(); archBuild(); render(); }
 function projBar(){ var A=S.arch,T=LT[AR.lang],cur=arProj();
   var chips=el('div',{class:'ar-fams'},AR.projects.map(function(p){ var n=Object.keys(p.st).filter(function(k){ return p.st[k]==='s'; }).length;
       return el('button',{type:'button',class:'fchip'+(p.id===cur.id?' on':''),onclick:function(){ AR.cur=p.id; A.mode='all'; A.confirmDel=false; A.confirmReset=false; arSave(); archBuild(); render(); }},p.name,el('span',{class:'cnt',text:String(n)})); }),
@@ -2008,27 +2050,58 @@ function projEnd(){ var A=S.arch,T=LT[AR.lang],p=arProj(); var saved=ARCH.filter
       :el('button',{class:'linkbtn',type:'button',onclick:function(){ A.confirmReset=true; render(); }},T.resetProj),
     A.confirmDel?el('button',{class:'btn ghost ar-no',type:'button',onclick:function(){ AR.projects=AR.projects.filter(function(x){ return x.id!==p.id; }); if(!AR.projects.length) AR.projects=[{id:'p1',name:AR.lang==='fr'?'Mon projet':'My project',st:{}}]; AR.cur=AR.projects[0].id; A.confirmDel=false; arSave(); archBuild(); render(); }},T.delConfirm)
       :el('button',{class:'linkbtn',type:'button',onclick:function(){ A.confirmDel=true; render(); }},T.delProj)); }
-function viewArch(){ var A=S.arch,T=LT[AR.lang],P=AR.kind==='proj'; if(!A.ids) archBuild(); arLoadImgs(); arLoadTexts();
-  var langSeg=el('div',{class:'seg compact',role:'group','aria-label':'Langue'},[['fr','FR'],['en','EN']].map(function(x){ return el('button',{type:'button',class:AR.lang===x[0]?'on':'','aria-pressed':AR.lang===x[0]?'true':'false',onclick:function(){ AR.lang=x[0]; arSave(); render(); archCenter(); }},x[1]); }));
-  var head=el('div',{class:'stack-s page-head'},el('button',{class:'iconbtn',type:'button',style:'align-self:flex-start',onclick:function(){ S.tab='games'; render(); scrollTop(); }},icon('back',16),T.back),
-    el('div',{class:'row between end nowrap'},el('div',{class:'stack-s'},el('span',{class:'eyebrow',text:T.eyebrow}),el('h1',{text:T.title})),langSeg));
-  var kindSeg=el('div',{class:'seg ar-kind',role:'group'},[['learn',T.learn],['proj',T.proj]].map(function(x){ return el('button',{type:'button',class:AR.kind===x[0]?'on':'','aria-pressed':AR.kind===x[0]?'true':'false',onclick:function(){ if(AR.kind===x[0]) return; AR.kind=x[0]; A.mode='all'; A.confirmDel=false; A.confirmReset=false; arSave(); archBuild(); render(); archCenter(); }},icon(x[0]==='proj'?'star':'check',15),x[1]); }));
-  function setMode(m){ A.mode=m; archBuild(); render(); }
-  var fams=el('div',{class:'ar-fams'},[el('button',{type:'button',class:'fchip'+(A.fam==='all'?' on':''),onclick:function(){ A.fam='all'; archBuild(); render(); }},T.allFam)].concat(Object.keys(AFAM).map(function(f){ return el('button',{type:'button',class:'fchip'+(A.fam===f?' on':''),style:famStyle(f),onclick:function(){ A.fam=f; archBuild(); render(); }},el('i'),AFAM[f].n); })));
+function arPages(){ return [{k:'learn'}].concat(AR.projects.map(function(p){ return {k:'proj',p:p}; })).concat([{k:'add'}]); }
+function arPageIdx(){ var A=S.arch; if(A.addPage) return AR.projects.length+1; if(AR.kind==='learn') return 0; var i=AR.projects.findIndex(function(p){ return p.id===AR.cur; }); return i<0?0:i+1; }
+function arGoPage(i){ var A=S.arch,n=AR.projects.length; A.renaming=false; A.confirmDel=false; A.confirmReset=false;
+  if(i>n){ A.addPage=true; render(); setTimeout(function(){ var x=document.getElementById('ar-newname'); if(x) x.focus(); },60); return; }
+  A.addPage=false; if(i===0) AR.kind='learn'; else { AR.kind='proj'; AR.cur=AR.projects[i-1].id; } A.mode='all'; arSave(); archBuild(); render(); }
+function arScrollPager(i,smooth){ var pg=document.getElementById('ar-pager'); if(!pg) return; S.arch.pgLock=Date.now(); if(smooth) pg.scrollTo({left:i*pg.clientWidth,behavior:'smooth'}); else pg.scrollLeft=i*pg.clientWidth; }
+function archHead(){ var A=S.arch,T=LT[AR.lang],pages=arPages(),cur=arPageIdx();
+  function counts(st,pos,neg,pl,nl){ var p=0,n=0; for(var k in st){ if(st[k]===pos) p++; else if(st[k]===neg) n++; } return el('div',{class:'ar-pg-sub'},el('b',{style:'color:'+(pos==='s'?'#E9B341':'var(--mint)'),text:p+' '+pl}),' · ',el('span',{text:n+' '+nl})); }
+  function plusBtn(){ return el('button',{class:'ar-ib',type:'button','aria-label':T.newProj,title:T.newProj,onclick:function(){ arScrollPager(pages.length-1,true); }},icon('plus',16)); }
+  var els=pages.map(function(pg,i){
+    if(pg.k==='learn') return el('div',{class:'ar-pg'},el('div',{class:'ar-pg-row'},el('h1',{text:T.learn}),plusBtn()),counts(AR.st,'k','u',T.knownN,T.todoN));
+    if(pg.k==='proj'){ var p=pg.p,isCur=i===cur;
+      if(isCur&&A.renaming){ var inp=el('input',{class:'ar-pname',id:'ar-ren',type:'text',maxlength:'40',value:p.name,onkeydown:function(e){ if(e.key==='Enter'){ e.preventDefault(); ok(); } }});
+        function ok(){ var v=inp.value.trim(); if(v) p.name=v.slice(0,40); A.renaming=false; arSave(); render(); }
+        return el('div',{class:'ar-pg'},el('div',{class:'ar-pg-row'},inp,el('button',{class:'ar-ib on',type:'button','aria-label':'OK',onclick:ok},icon('check',16)),
+            A.confirmDel?el('button',{class:'ar-ib danger',type:'button',onclick:function(){ AR.projects=AR.projects.filter(function(x){ return x.id!==p.id; }); A.renaming=false; A.confirmDel=false; if(!AR.projects.length){ AR.kind='learn'; AR.projects=[{id:'p1',name:AR.lang==='fr'?'Mon projet':'My project',st:{}}]; } AR.cur=AR.projects[0].id; if(AR.kind==='proj') AR.cur=AR.projects[0].id; arSave(); archBuild(); render(); }},T.delOk)
+              :el('button',{class:'ar-ib',type:'button','aria-label':T.delProj,title:T.delProj,onclick:function(){ A.confirmDel=true; render(); }},icon('trash',15))),
+          el('div',{class:'ar-pg-sub'},T.renameHint)); }
+      return el('div',{class:'ar-pg'},el('div',{class:'ar-pg-row'},el('h1',{text:p.name}),plusBtn(),el('button',{class:'ar-ib',type:'button','aria-label':T.rename,title:T.rename,onclick:function(){ if(!isCur) return; A.renaming=true; render(); setTimeout(function(){ var x=document.getElementById('ar-ren'); if(x){ x.focus(); x.select(); } },40); }},icon('gear',16))),counts(p.st,'s','p',T.savedN,T.passedN)); }
+    var ninp=el('input',{class:'ar-pname',id:'ar-newname',type:'text',maxlength:'40',placeholder:T.projName,onkeydown:function(e){ if(e.key==='Enter'){ e.preventDefault(); arNewProj(ninp.value); } }});
+    return el('div',{class:'ar-pg'},el('div',{class:'ar-pg-row'},el('h1',{text:T.newProj})),el('div',{class:'ar-pg-row'},ninp,el('button',{class:'ar-ib on',type:'button','aria-label':T.create,onclick:function(){ arNewProj(ninp.value); }},icon('check',16)))); });
+  var pager=el('div',{class:'ar-pager',id:'ar-pager'},els);
+  var t=null; pager.addEventListener('scroll',function(){ clearTimeout(t); t=setTimeout(function(){ if(Date.now()-(A.pgLock||0)<350&&!A.pgUser) return; var i=Math.round(pager.scrollLeft/Math.max(1,pager.clientWidth)); if(i!==arPageIdx()) arGoPage(i); },110); },{passive:true});
+  pager.addEventListener('touchstart',function(){ A.pgUser=true; },{passive:true}); pager.addEventListener('touchend',function(){ setTimeout(function(){ A.pgUser=false; },400); },{passive:true});
+  requestAnimationFrame(function(){ arScrollPager(cur,false); });
+  var dots=el('div',{class:'ar-dots'},pages.map(function(pg,i){ return el('button',{type:'button',class:'ar-dt'+(i===cur?' on':'')+(pg.k==='add'?' add':'')+(pg.k==='learn'?' learn':''),'aria-label':pg.k==='add'?T.newProj:pg.k==='learn'?T.learn:pg.p.name,onclick:function(){ arScrollPager(i,true); }},pg.k==='add'?'+':''); }));
+  var lang=el('button',{class:'ar-lang',type:'button','aria-label':'Langue',onclick:function(){ AR.lang=AR.lang==='fr'?'en':'fr'; arSave(); render(); }},AR.lang==='fr'?'FR':'EN');
+  return el('div',{class:'ar-head'},el('div',{class:'ar-head-row'},el('button',{class:'ar-ib',type:'button','aria-label':T.back,onclick:function(){ S.tab='games'; render(); scrollTop(); }},icon('back',18)),pager,lang),dots); }
+function archTools(){ var A=S.arch,T=LT[AR.lang],P=AR.kind==='proj';
+  var ml={all:'',todo:T.todo,saved:T.saved,fresh:T.fresh}[A.mode]; var parts=[A.fam==='all'?T.allFam:AFAM[A.fam].n].concat(ml?[ml]:[]);
+  var active=A.fam!=='all'||A.mode!=='all';
+  return el('div',{class:'ar-tools'},el('button',{class:'ar-filt'+(active?' on':'')+(A.filterOpen?' open':''),type:'button',style:A.fam!=='all'?famStyle(A.fam):null,onclick:function(){ A.filterOpen=!A.filterOpen; render(); }},icon('filter',14),el('span',{text:parts.join(' · ')}),icon('chevdown',14)),
+    el('div',{class:'row nowrap',style:'gap:6px'},
+      el('button',{class:'ar-ib',type:'button','aria-label':A.view==='cards'?T.index:T.cards,title:A.view==='cards'?T.index:T.cards,onclick:function(){ A.view=A.view==='cards'?'index':'cards'; render(); }},icon(A.view==='cards'?'grid':'card1',16)),
+      el('button',{class:'ar-ib'+(A.shuffled?' on':''),type:'button','aria-label':A.shuffled?T.order:T.shuffle,title:A.shuffled?T.order:T.shuffle,onclick:function(){ A.shuffled=!A.shuffled; archBuild(); render(); }},icon('shuffle',16)))); }
+function archFilters(){ var A=S.arch,T=LT[AR.lang],P=AR.kind==='proj';
   var pos=archCount(P?'s':'k'),neg=archCount(P?'p':'u'),fr=archCount(null);
   var modeList=P?[['all',T.all,ARCH.length],['saved',T.saved,pos],['fresh',T.fresh,fr]]:[['all',T.all,ARCH.length],['todo',T.todo,neg],['fresh',T.fresh,fr]];
-  var modes=el('div',{class:'seg',role:'group'},modeList.map(function(x){ return el('button',{type:'button',class:A.mode===x[0]?'on':'','aria-pressed':A.mode===x[0]?'true':'false',onclick:function(){ setMode(x[0]); }},x[1],el('span',{class:'cnt',text:String(x[2])})); }));
-  var tools=el('div',{class:'row between nowrap'},el('div',{class:'seg compact',role:'group'},[['cards',T.cards],['index',T.index]].map(function(x){ return el('button',{type:'button',class:A.view===x[0]?'on':'',onclick:function(){ A.view=x[0]; render(); if(x[0]==='cards') archCenter(); }},x[1]); })),
-    el('span',{class:'small muted'},el('b',{class:P?'':'good-t',style:P?'color:#E9B341':null,text:pos+' '+(P?T.savedN:T.knownN)}),' · ',el('b',{class:P?'muted':'bad-t',text:neg+' '+(P?T.passedN:T.todoN)})),
-    el('button',{class:'iconbtn'+(A.shuffled?' on':''),type:'button','aria-label':A.shuffled?T.order:T.shuffle,title:A.shuffled?T.order:T.shuffle,'aria-pressed':A.shuffled?'true':'false',style:A.shuffled?'background:var(--ink);color:var(--bg)':null,onclick:function(){ A.shuffled=!A.shuffled; archBuild(); render(); }},icon('shuffle',16)));
-  var top=[head,kindSeg,P?projBar():null,fams,modes,tools];
+  var modes=el('div',{class:'seg',role:'group'},modeList.map(function(x){ return el('button',{type:'button',class:A.mode===x[0]?'on':'',onclick:function(){ A.mode=x[0]; archBuild(); render(); }},x[1],el('span',{class:'cnt',text:String(x[2])})); }));
+  var fams=el('div',{class:'ar-famgrid'},[el('button',{type:'button',class:'fchip'+(A.fam==='all'?' on':''),onclick:function(){ A.fam='all'; A.filterOpen=false; archBuild(); render(); }},T.allFam)].concat(Object.keys(AFAM).map(function(f){ return el('button',{type:'button',class:'fchip'+(A.fam===f?' on':''),style:famStyle(f),onclick:function(){ A.fam=f; A.filterOpen=false; archBuild(); render(); }},el('i'),AFAM[f].n); })));
+  return el('div',{class:'ar-fpanel'},modes,fams); }
+function viewArch(){ var A=S.arch,T=LT[AR.lang],P=AR.kind==='proj'; if(!A.ids) archBuild(); arLoadImgs(); arLoadTexts();
+  var top=[archHead(),archTools(),A.filterOpen?archFilters():null];
+  if(A.addPage) top.push(null);
   if(A.view==='index'){ var grid=el('div',{class:'ar-grid'},A.ids.map(function(id,i){ return arTile(id,i,function(){ A.view='cards'; archGo(i); }); }));
     var bulk=el('div',{class:'card stack-s'},ghOn()?el('button',{class:'btn sec',type:'button',disabled:AR_GH_BUSY,onclick:function(){ arGhSync(true); }},icon('sync',18),T.imgGh+' ('+AIMG.size+'/60)'):null,
       el('button',{class:'btn ghost',type:'button',onclick:arPickMany},icon('import',18),T.imgBulk+(ghOn()?'':' ('+AIMG.size+'/60)')),el('p',{class:'xs muted',text:ghOn()?T.imgHelpGh:T.imgHelp}));
-    return el('div',{class:'stack ar-wrap'},top,A.ids.length?grid:el('p',{class:'muted',text:T.empty}),bulk); }
-  if(!A.ids.length) return el('div',{class:'stack ar-wrap'},top,P&&A.mode==='all'?projEnd():el('div',{class:'card stack-s'},el('p',{class:'muted',text:T.empty}),el('button',{class:'btn ghost',type:'button',onclick:function(){ A.mode='all'; A.fam='all'; archBuild(); render(); }},T.restart)));
-  if(A.i>=A.ids.length){ if(P) return el('div',{class:'stack ar-wrap'},top,projEnd());
-    return el('div',{class:'stack ar-wrap'},top,el('div',{class:'card stack'},el('span',{class:'eyebrow',text:T.done}),el('h2',{text:pos+' / '+ARCH.length+' '+T.knownN}),
+    return el('div',{class:'stack ar-wrap ar-tight'},top,A.ids.length?grid:el('p',{class:'muted',text:T.empty}),bulk); }
+  if(!A.ids.length) return el('div',{class:'stack ar-wrap ar-tight'},top,P&&A.mode==='all'?projEnd():el('div',{class:'card stack-s'},el('p',{class:'muted',text:T.empty}),el('button',{class:'btn ghost',type:'button',onclick:function(){ A.mode='all'; A.fam='all'; archBuild(); render(); }},T.restart)));
+  var pos=archCount(P?'s':'k'),neg=archCount(P?'p':'u');
+  if(A.i>=A.ids.length){ if(P) return el('div',{class:'stack ar-wrap ar-tight'},top,projEnd());
+    return el('div',{class:'stack ar-wrap ar-tight'},top,el('div',{class:'card stack'},el('span',{class:'eyebrow',text:T.done}),el('h2',{text:pos+' / '+ARCH.length+' '+T.knownN}),
       neg?el('button',{class:'btn',type:'button',onclick:function(){ A.mode='todo'; archBuild(); render(); }},icon('replay',18),T.again+' ('+neg+')'):null,
       el('button',{class:'btn ghost',type:'button',onclick:function(){ archBuild(); render(); }},T.restart))); }
   var a=ABY.get(A.ids[A.i]); var nx=A.ids[A.i+1];
@@ -2036,11 +2109,11 @@ function viewArch(){ var A=S.arch,T=LT[AR.lang],P=AR.kind==='proj'; if(!A.ids) a
   var cs=arStMap()[a.n];
   var act1=el('div',{class:'ar-act1'},el('button',{class:'btn ghost'+(P?'':' ar-no'),type:'button',onclick:function(){ archSwipe('neg'); }},icon(P?'next':'x',18),P?T.pass:T.unknown),
     el('button',{class:'btn'+(P&&cs==='s'?' ar-saved':''),type:'button',onclick:function(){ archSwipe('pos'); }},icon(P?'star':'check',18),P?(cs==='s'?T.savedOne:T.save):T.known));
-  return el('div',{class:'stack ar-wrap'},top,archRail(),stage,act1); }
+  return el('div',{class:'stack ar-wrap ar-tight'},top,archRail(),stage,act1); }
 function archRail(){ var A=S.arch,M=arStMap(),n=A.ids.length;
   var lbl=el('div',{class:'ar-rail-lbl',id:'ar-rail-lbl'});
   var segs=A.ids.map(function(id,i){ var a=ABY.get(id),st=M[id]; var c='ar-seg'+(st==='k'||st==='s'?' pos':st==='u'||st==='p'?' neg':'')+(i===A.i?' on':'');
-    return el('i',{class:c,style:famStyle(a.f)}); });
+    var gap=i>0&&!A.shuffled&&ABY.get(A.ids[i-1]).f!==a.f; return el('i',{class:c+(gap?' gap':''),style:famStyle(a.f)}); });
   var bar=el('div',{class:'ar-rail-bar'},segs);
   var rail=el('div',{class:'ar-rail',role:'slider','aria-label':'Navigation','aria-valuemin':'1','aria-valuemax':String(n),'aria-valuenow':String(A.i+1)},bar,lbl);
   function idxAt(x){ var r=bar.getBoundingClientRect(); return Math.max(0,Math.min(n-1,Math.floor((x-r.left)/r.width*n))); }
@@ -2053,7 +2126,7 @@ function archRail(){ var A=S.arch,M=arStMap(),n=A.ids.length;
   rail.addEventListener('pointerup',end); rail.addEventListener('pointercancel',function(){ drag=null; lbl.classList.remove('vis'); });
   return rail; }
 
-function renderTabs(){ var nav=document.getElementById("tabs"); var hide=S.tab==="session"||S.tab==="sprint"||S.tab==="swipe"||S.tab==="arcade"||S.tab==="brief"; nav.hidden=hide; if(hide) return; var due=S.loaded?dueIds().length:0;
+function renderTabs(){ document.body.classList.toggle("ar-page",S.tab==="arch"); if(S.tab!=="arch") document.body.classList.remove("ar-dock-show"); var nav=document.getElementById("tabs"); var hide=S.tab==="session"||S.tab==="sprint"||S.tab==="swipe"||S.tab==="arcade"||S.tab==="brief"; nav.hidden=hide; if(hide) return; var due=S.loaded?dueIds().length:0;
   function tab(k,ic,label,desk){ return el("button",{id:"tab-"+k,type:"button",class:"tab"+(desk?" desk":"")+(S.tab===k?" on":""),"aria-current":S.tab===k?"page":null,onclick:function(){ if(k==="read"&&S.tab==="read") S.read.open=null; S.tab=k; S.list.open=null; render(); scrollTop(); }},icon(ic,22),el("span",{text:label}),k==="games"&&due?el("span",{class:"badge",text:String(due)}):null); }
   nav.replaceChildren(el("div",{class:"in"},el("div",{class:"brand"},el("div",{class:"brand-name",text:"Daily Idioms"}),el("div",{class:"xs muted",text:"English for brand leaders"})),
     tab("home","home","Accueil"),tab("read","book","Lire"),
