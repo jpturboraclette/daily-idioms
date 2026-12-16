@@ -470,8 +470,9 @@ body.focus-mode .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 .ar-back{transform:rotateY(180deg);background:var(--surface);border:1px solid var(--line-2);border-top:10px solid var(--fc);padding:18px 20px 20px;display:flex;flex-direction:column;gap:13px;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .ar-mini{color:var(--fc);display:inline-flex;flex:none;filter:brightness(1.35)}
 .ar-bname{font-family:var(--f-display);font-size:1.45rem;font-weight:800;letter-spacing:-.01em}
-.ar-sec{border-left:3px solid var(--fc);padding-left:11px}
-.ar-sec h4{margin:0 0 2px;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ar-sec{border-left:3px solid var(--sc);padding-left:11px}
+.ar-sec h4{margin:0 0 4px;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sc);display:flex;align-items:center;gap:7px}
+.ar-sic{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:var(--sc);color:#fff;flex:none}
 .ar-sec p{margin:0;font-size:.97rem;line-height:1.45;color:var(--ink-2)}
 .ar-stamp{position:absolute;top:30px;z-index:3;padding:6px 12px;border-radius:10px;font-weight:800;font-size:.95rem;letter-spacing:.05em;text-transform:uppercase;border:3px solid;background:var(--surface);opacity:0;pointer-events:none}
 .ar-stamp.yes{left:26px;color:var(--mint);transform:rotate(-12deg)}
@@ -1954,6 +1955,7 @@ function arCancel(){ var d=ADRAG; ADRAG=null; if(d&&d.c) arReset(d.c); }
 function archKey(e,tg){ var A=S.arch; if(A.view!=='cards'||!A.ids||A.i>=A.ids.length) return; if(tg==='BUTTON'&&(e.key===' '||e.key==='Enter')) return;
   if(e.key==='ArrowRight'){ e.preventDefault(); archSwipe('pos'); } else if(e.key==='ArrowLeft'){ e.preventDefault(); archSwipe('neg'); } else if(e.key===' '||e.key==='Enter'){ e.preventDefault(); archFlip(); } }
 function arMark(s){ return s==='k'?'✓':s==='u'?'✕':s==='s'?'★':s==='p'?'–':''; }
+var ARSEC={def:['#4F8EF7','bulb'],tone:['#A27BF5','speaker'],show:['#2FB98A','layers'],ch:['#EF5A5F','flame'],ex:['#E9A93B','book']};
 function arFront(a,pos,total){ var T=LT[AR.lang],F=AFAM[a.f]; var src=AIMG.get(a.n),vis;
   if(src) vis=el('img',{class:'ar-art',src:src,alt:'',draggable:'false'}); else { vis=el('div',{class:'ar-emblem'}); vis.innerHTML=archSvg(a.f,66); }
   return el('div',{class:'ar-face ar-front'},el('div',{class:'ar-corner'},el('span',{text:pos+' / '+total}),el('span',{text:F.n.toUpperCase()})),
@@ -1964,10 +1966,10 @@ function archCard(a,pos,total){ var T=LT[AR.lang],t=a[AR.lang],F=AFAM[a.f],P=AR.
   var src=AIMG.get(a.n); var vis;
   if(src) vis=el('img',{class:'ar-art',src:src,alt:'',draggable:'false'}); else { vis=el('div',{class:'ar-emblem'}); vis.innerHTML=archSvg(a.f,66); }
   var front=arFront(a,pos,total);
-  function sec(lbl,txt){ return el('div',{class:'ar-sec'},el('h4',{text:lbl}),el('p',{text:txt})); }
+  function sec(k,lbl,txt){ var c=ARSEC[k]; return el('div',{class:'ar-sec',style:'--sc:'+c[0]},el('h4',{},el('span',{class:'ar-sic'},icon(c[1],13)),lbl),el('p',{text:txt})); }
   var mini=el('span',{class:'ar-mini'}); mini.innerHTML=archSvg(a.f,22,2);
   var back=el('div',{class:'ar-face ar-back'},el('div',{class:'row between nowrap'},el('div',{class:'row nowrap',style:'min-width:0'},mini,el('b',{class:'ar-bname',text:a.n})),el('span',{class:'chip',text:a.fd?T.fund:famLabel(a.f)})),
-    sec(T.def,t.d),sec(T.tone,t.t),sec(T.show,t.s),sec(T.ch,t.c),sec(T.ex,a.x),
+    sec('def',T.def,t.d),sec('tone',T.tone,t.t),sec('show',T.show,t.s),sec('ch',T.ch,t.c),sec('ex',T.ex,a.x),
     el('div',{class:'ar-imgacts'},el('button',{class:'iconbtn',type:'button',onpointerdown:stopP,onpointerup:stopP,onclick:function(e){ e.stopPropagation(); arPickOne(a.n); }},icon('plus',14),src?T.imgChange:T.imgAdd),
       src?el('button',{class:'iconbtn',type:'button',onpointerdown:stopP,onpointerup:stopP,onclick:function(e){ e.stopPropagation(); arPutImg(a.n,null).then(render); }},icon('trash',14),T.imgDel):null));
   return el('div',{class:'ar-card'+(S.arch.flip?' flipped':''),id:'ar-card',style:famStyle(a.f),role:'button',tabindex:'0','aria-label':a.n+' · '+T.flip,
