@@ -1875,7 +1875,7 @@ var AIMG=new Map(),AIMG_LOADED=false,AIMG_LOADING=false;
 function arDb(){ return new Promise(function(res,rej){ try{ var r=indexedDB.open('di-arch',1); r.onupgradeneeded=function(){ r.result.createObjectStore('img'); }; r.onsuccess=function(){ res(r.result); }; r.onerror=function(){ rej(r.error); }; }catch(e){ rej(e); } }); }
 function arLoadImgs(){ if(AIMG_LOADED||AIMG_LOADING) return; AIMG_LOADING=true;
   arDb().then(function(db){ var req=db.transaction('img').objectStore('img').openCursor(); req.onsuccess=function(){ var c=req.result; if(c){ try{ AIMG.set(c.key,URL.createObjectURL(c.value)); }catch(e){} c.continue(); } else { AIMG_LOADED=true; if(S.tab==='arch') render(); arGhSync(false); } }; req.onerror=function(){ AIMG_LOADED=true; arGhSync(false); }; }).catch(function(){ AIMG_LOADED=true; arGhSync(false); }); }
-var ARCH_IMGV=2,AR_GH_BUSY=false,AR_GH_TRIED=false;
+var ARCH_IMGV=3,AR_GH_BUSY=false,AR_GH_TRIED=false;
 async function arGhSync(force){ if(typeof ghOn!=='function'||!ghOn()||AR_GH_BUSY) return; if(AR_GH_TRIED&&!force) return; AR_GH_TRIED=true;
   var fresh=lsGet('di-arch-ghv')!==ARCH_IMGV; var todo=ARCH.filter(function(a){ return force||fresh||!AIMG.has(a.n); }).map(function(a){ return a.n; }); if(!todo.length) return;
   AR_GH_BUSY=true; if(force) toast(LT[AR.lang].imgWait); var ok=0,q=todo.slice();
