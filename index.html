@@ -1965,8 +1965,7 @@ function arFront(a,pos,total){ var T=LT[AR.lang],F=AFAM[a.f]; var src=AIMG.get(a
   if(src) vis=el('img',{class:'ar-art',src:src,alt:'',draggable:'false'}); else { vis=el('div',{class:'ar-emblem'}); vis.innerHTML=archSvg(a.f,66); }
   return el('div',{class:'ar-face ar-front'},el('div',{class:'ar-corner'},el('span',{text:pos+' / '+total}),el('span',{text:F.n.toUpperCase()})),
     el('div',{class:'ar-artbox'},vis),
-    el('div',{class:'ar-title'},el('div',{class:'ar-name',text:a.n}),el('div',{class:'ar-fam',text:famLabel(a.f)+(a.fd?' · '+T.fund:'')})),
-    el('div',{class:'ar-hint',text:T.tap})); }
+    el('div',{class:'ar-title'},el('div',{class:'ar-name',text:a.n}),el('div',{class:'ar-fam',text:famLabel(a.f)+(a.fd?' · '+T.fund:'')}))); }
 function archCard(a,pos,total){ var T=LT[AR.lang],t=a[AR.lang],F=AFAM[a.f],P=AR.kind==='proj';
   var src=AIMG.get(a.n); var vis;
   if(src) vis=el('img',{class:'ar-art',src:src,alt:'',draggable:'false'}); else { vis=el('div',{class:'ar-emblem'}); vis.innerHTML=archSvg(a.f,66); }
