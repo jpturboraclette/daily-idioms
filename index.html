@@ -488,6 +488,8 @@ body.focus-mode .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 .ar-seg.hov{height:16px;opacity:1}
 .ar-rail-lbl{position:absolute;bottom:100%;transform:translate(-50%,4px);background:var(--fc,#333);color:#fff;font-size:.78rem;font-weight:700;padding:5px 10px;border-radius:9px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s;box-shadow:var(--shadow)}
 .ar-rail-lbl.vis{opacity:1}
+.ar-next{position:absolute;inset:0;pointer-events:none;transform:translateY(16px) scale(.93);filter:brightness(.7);transform-origin:50% 100%}
+.ar-next .ar-hint{visibility:hidden}
 .ar-artbox{flex:1 1 0;min-height:0;position:relative}
 .ar-title{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px}
 .ar-stamp.save{color:#E9B341}.ar-stamp.pass{color:var(--muted)}
@@ -1936,28 +1938,32 @@ function archFlip(){ var A=S.arch; A.flip=!A.flip; var c=document.getElementById
 function archMark(v){ var A=S.arch; var id=A.ids[A.i]; if(!id) return; var M=arStMap(); M[id]=AR.kind==='proj'?(v==='pos'?'s':'p'):(v==='pos'?'k':'u'); arSave(); A.i++; A.flip=false; A.busy=false; render(); archCenter();
   if(AR.kind==='learn'&&A.i>=A.ids.length&&archCount('k')===ARCH.length) setTimeout(confetti,60); }
 function archSwipe(v){ var A=S.arch; if(A.busy||!A.ids||!A.ids[A.i]) return; A.busy=true; var c=document.getElementById('ar-card'); try{ sfx(v==='pos'?'ok':'no'); }catch(e){}
-  if(c){ c.classList.add('anim'); c.style.transform='translateX('+((v==='pos'?1:-1)*(innerWidth+200))+'px) rotate('+(v==='pos'?22:-22)+'deg)'; var s=c.querySelector('.ar-stamp.'+(v==='pos'?'yes':'no')); if(s) s.style.opacity=1; }
+  if(c){ c.classList.add('anim'); c.style.transform='translateX('+((v==='pos'?1:-1)*(innerWidth+200))+'px) rotate('+(v==='pos'?22:-22)+'deg)'; var s=c.querySelector('.ar-stamp.'+(v==='pos'?'yes':'no')); if(s) s.style.opacity=1; arNext(1,true); }
   setTimeout(function(){ archMark(v); },c?240:0); }
 var ADRAG=null;
+function arNext(p,anim){ var n=document.getElementById('ar-next'); if(!n) return; n.style.transition=anim?'transform .26s ease,filter .26s ease':'none'; p=Math.max(0,Math.min(1,p)); n.style.transform='translateY('+(16*(1-p))+'px) scale('+(.93+.07*p)+')'; n.style.filter='brightness('+(.7+.3*p)+')'; }
 function arStamps(c,dx){ var y=c.querySelector('.ar-stamp.yes'),n=c.querySelector('.ar-stamp.no'); if(y) y.style.opacity=Math.max(0,Math.min(1,dx/100)); if(n) n.style.opacity=Math.max(0,Math.min(1,-dx/100)); }
 function arDown(e){ if(e.button>0||S.arch.busy) return; ADRAG={x:e.clientX,y:e.clientY,dx:0,c:e.currentTarget,id:e.pointerId,moved:false,dead:false}; e.currentTarget.classList.remove('anim'); }
 function arMove(e){ var d=ADRAG; if(!d||d.dead||e.pointerId!==d.id) return; var dx=e.clientX-d.x,dy=e.clientY-d.y;
   if(!d.moved){ if(Math.abs(dx)<8&&Math.abs(dy)<8) return; if(Math.abs(dy)>Math.abs(dx)){ d.dead=true; return; } d.moved=true; try{ d.c.setPointerCapture(d.id); }catch(_){} }
-  e.preventDefault(); d.dx=dx; d.c.style.transform='translateX('+dx+'px) rotate('+(dx/16)+'deg)'; arStamps(d.c,dx); }
-function arReset(c){ c.classList.add('anim'); c.style.transform=''; arStamps(c,0); }
+  e.preventDefault(); d.dx=dx; d.c.style.transform='translateX('+dx+'px) rotate('+(dx/16)+'deg)'; arStamps(d.c,dx); arNext(Math.abs(dx)/160,false); }
+function arReset(c){ c.classList.add('anim'); c.style.transform=''; arStamps(c,0); arNext(0,true); }
 function arUp(e){ var d=ADRAG; if(!d||e.pointerId!==d.id) return; ADRAG=null; if(d.dead) return; if(!d.moved){ archFlip(); return; }
   if(Math.abs(d.dx)>90) archSwipe(d.dx>0?'pos':'neg'); else arReset(d.c); }
 function arCancel(){ var d=ADRAG; ADRAG=null; if(d&&d.c) arReset(d.c); }
 function archKey(e,tg){ var A=S.arch; if(A.view!=='cards'||!A.ids||A.i>=A.ids.length) return; if(tg==='BUTTON'&&(e.key===' '||e.key==='Enter')) return;
   if(e.key==='ArrowRight'){ e.preventDefault(); archSwipe('pos'); } else if(e.key==='ArrowLeft'){ e.preventDefault(); archSwipe('neg'); } else if(e.key===' '||e.key==='Enter'){ e.preventDefault(); archFlip(); } }
 function arMark(s){ return s==='k'?'✓':s==='u'?'✕':s==='s'?'★':s==='p'?'–':''; }
+function arFront(a,pos,total){ var T=LT[AR.lang],F=AFAM[a.f]; var src=AIMG.get(a.n),vis;
+  if(src) vis=el('img',{class:'ar-art',src:src,alt:'',draggable:'false'}); else { vis=el('div',{class:'ar-emblem'}); vis.innerHTML=archSvg(a.f,66); }
+  return el('div',{class:'ar-face ar-front'},el('div',{class:'ar-corner'},el('span',{text:pos+' / '+total}),el('span',{text:F.n.toUpperCase()})),
+    el('div',{class:'ar-artbox'},vis),
+    el('div',{class:'ar-title'},el('div',{class:'ar-name',text:a.n}),el('div',{class:'ar-fam',text:famLabel(a.f)+(a.fd?' · '+T.fund:'')})),
+    el('div',{class:'ar-hint',text:T.tap})); }
 function archCard(a,pos,total){ var T=LT[AR.lang],t=a[AR.lang],F=AFAM[a.f],P=AR.kind==='proj';
   var src=AIMG.get(a.n); var vis;
   if(src) vis=el('img',{class:'ar-art',src:src,alt:'',draggable:'false'}); else { vis=el('div',{class:'ar-emblem'}); vis.innerHTML=archSvg(a.f,66); }
-  var front=el('div',{class:'ar-face ar-front'},el('div',{class:'ar-corner'},el('span',{text:pos+' / '+total}),el('span',{text:F.n.toUpperCase()})),
-    el('div',{class:'ar-artbox'},vis),
-    el('div',{class:'ar-title'},el('div',{class:'ar-name',text:a.n}),el('div',{class:'ar-fam',text:famLabel(a.f)+(a.fd?' · '+T.fund:'')})),
-    el('div',{class:'ar-hint',text:T.tap}));
+  var front=arFront(a,pos,total);
   function sec(lbl,txt){ return el('div',{class:'ar-sec'},el('h4',{text:lbl}),el('p',{text:txt})); }
   var mini=el('span',{class:'ar-mini'}); mini.innerHTML=archSvg(a.f,22,2);
   var back=el('div',{class:'ar-face ar-back'},el('div',{class:'row between nowrap'},el('div',{class:'row nowrap',style:'min-width:0'},mini,el('b',{class:'ar-bname',text:a.n})),el('span',{class:'chip',text:a.fd?T.fund:famLabel(a.f)})),
@@ -2014,7 +2020,7 @@ function viewArch(){ var A=S.arch,T=LT[AR.lang],P=AR.kind==='proj'; if(!A.ids) a
       neg?el('button',{class:'btn',type:'button',onclick:function(){ A.mode='todo'; archBuild(); render(); }},icon('replay',18),T.again+' ('+neg+')'):null,
       el('button',{class:'btn ghost',type:'button',onclick:function(){ archBuild(); render(); }},T.restart))); }
   var a=ABY.get(A.ids[A.i]); var nx=A.ids[A.i+1];
-  var stage=el('div',{class:'ar-stage'},nx?el('div',{class:'ar-under',style:famStyle(ABY.get(nx).f)}):null,archCard(a,A.i+1,A.ids.length));
+  var stage=el('div',{class:'ar-stage'},nx?el('div',{class:'ar-next',id:'ar-next',style:famStyle(ABY.get(nx).f),'aria-hidden':'true'},arFront(ABY.get(nx),A.i+2,A.ids.length)):null,archCard(a,A.i+1,A.ids.length));
   var cs=arStMap()[a.n];
   var act1=el('div',{class:'ar-act1'},el('button',{class:'btn ghost'+(P?'':' ar-no'),type:'button',onclick:function(){ archSwipe('neg'); }},icon(P?'next':'x',18),P?T.pass:T.unknown),
     el('button',{class:'btn'+(P&&cs==='s'?' ar-saved':''),type:'button',onclick:function(){ archSwipe('pos'); }},icon(P?'star':'check',18),P?(cs==='s'?T.savedOne:T.save):T.known));
