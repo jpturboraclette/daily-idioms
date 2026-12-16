@@ -532,6 +532,11 @@ body.focus-mode .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 .ar-tile .thumb.ph{display:grid;place-items:center}
 .ar-tile{gap:6px!important;padding:8px 8px 10px!important;min-height:0!important}
 .ar-tag{margin-left:auto;font-size:.6rem;letter-spacing:.08em;padding:2px 7px;border-radius:999px;border:1px solid var(--sc);color:var(--sc);opacity:.85}
+.ar-tagline{margin:-4px 0 2px;font-family:var(--f-display);font-size:1.12rem;font-weight:600;line-height:1.3;color:var(--ink)}
+.ar-quote{margin:2px 0;padding:12px 14px;border-radius:14px;background:rgba(226,107,160,.09);border:1px solid rgba(226,107,160,.28)}
+.ar-quote blockquote{margin:0;font-style:italic;font-size:.95rem;line-height:1.5;color:var(--ink-2)}
+.ar-quote figcaption{margin-top:6px;font-size:.78rem;font-weight:700;color:#E26BA0}
+body.ar-learn{background-image:radial-gradient(130% 70% at 50% -10%,rgba(240,130,50,.17),rgba(240,130,50,.06) 45%,transparent 75%);background-attachment:fixed}
 .ar-artbox{flex:1 1 0;min-height:0;position:relative;container-type:size}
 .ar-title{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px}
 .ar-stamp.save{color:#E9B341}.ar-stamp.pass{color:var(--muted)}
@@ -664,6 +669,7 @@ var IC={
  arch:'<rect x="3" y="5" width="12" height="16" rx="2"/><path d="M9 3h10a2 2 0 0 1 2 2v12"/><path d="M9 10.5l1 2 2 .3-1.5 1.4.4 2L9 15.2l-1.9 1 .4-2L6 12.8l2-.3z"/>',
  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
  filter:'<path d="M3 5h18l-7 8v6l-4-2v-4z"/>',
+ quote:'<path d="M10 7H6a2 2 0 0 0-2 2v3h5v5H4"/><path d="M20 7h-4a2 2 0 0 0-2 2v3h5v5h-5"/>',
  grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
  card1:'<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6"/>',
  game:'<rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v3.5M5.75 12.25h3.5M15.5 11.5h.01M18 13.5h.01"/>'};
@@ -2005,7 +2011,8 @@ function arCancel(){ var d=ADRAG; ADRAG=null; if(d&&d.c) arReset(d.c); }
 function archKey(e,tg){ var A=S.arch; if(A.view!=='cards'||!A.ids||A.i>=A.ids.length) return; if(tg==='BUTTON'&&(e.key===' '||e.key==='Enter')) return;
   if(e.key==='ArrowRight'){ e.preventDefault(); archSwipe('pos'); } else if(e.key==='ArrowLeft'){ e.preventDefault(); archSwipe('neg'); } else if(e.key===' '||e.key==='Enter'){ e.preventDefault(); archFlip(); } }
 function arMark(s){ return s==='k'?'✓':s==='u'?'✕':s==='s'?'★':s==='p'?'–':''; }
-var ARSEC={def:['#4F8EF7','bulb'],sum:['#4F8EF7','bulb'],str:['#1FB5C9','bolt'],ch:['#EF5A5F','flame'],desc:['#7C83F2','book'],ex:['#E9A93B','star'],tone:['#A27BF5','speaker'],show:['#2FB98A','layers']};
+var ATG={Caregiver:[`Prendre soin des autres`,`Takes care of others`],Angel:[`Apporter réconfort et espoir`,`Brings comfort and hope`],Guardian:[`Protéger ce qui compte`,`Protects what matters`],Healer:[`Aider à guérir et se relever`,`Helps others heal`],Samaritan:[`Aider sans qu'on le demande`,`Helps without being asked`],Citizen:[`Servir le bien commun`,`Serves the common good`],Advocate:[`Défendre les autres et leurs causes`,`Speaks up for others`],Everyman:[`Un parmi les autres`,`One of us`],Networker:[`Relier les gens entre eux`,`Connects people`],Servant:[`Servir pour faire grandir les autres`,`Serves so others thrive`],Creator:[`Donner forme à une vision`,`Brings a vision to life`],Artist:[`Rendre l'ordinaire extraordinaire`,`Makes the ordinary extraordinary`],Entrepreneur:[`Faire exister ce qui n'existe pas`,`Makes the new real`],Storyteller:[`Relier par les histoires`,`Connects through stories`],Visionary:[`Imaginer le monde de demain`,`Imagines tomorrow`],Explorer:[`Partir à la découverte`,`Seeks discovery and freedom`],Adventurer:[`Oser l'audace et le risque`,`Dares to take the leap`],Generalist:[`Curieux de tout, relie les idées`,`Curious about everything`],Pioneer:[`Ouvrir la voie, le premier`,`Breaks new ground first`],Seeker:[`Chercher la vérité et le sens`,`Searches for truth and meaning`],Hero:[`Se dépasser pour les autres`,`Rises to the challenge`],Athlete:[`Viser la performance`,`Pursues peak performance`],Liberator:[`Libérer de l'oppression`,`Sets people free`],Rescuer:[`Sauver dans l'urgence`,`Saves the day in a crisis`],Warrior:[`Se battre pour ce qui est juste`,`Fights for what is right`],Innocent:[`Croire en la bonté du monde`,`Believes in goodness`],Child:[`S'émerveiller et jouer`,`Plays and wonders`],Dreamer:[`Vivre dans le monde des possibles`,`Lives among possibilities`],Idealist:[`Croire en un monde meilleur`,`Believes in a better world`],Muse:[`Inspirer les autres à créer`,`Inspires others to create`],Jester:[`Faire rire et bousculer les codes`,`Brings joy and irreverence`],Clown:[`L'humour qui brise les tabous`,`Humor that breaks taboos`],Entertainer:[`Offrir le spectacle`,`Puts on the show`],Provocateur:[`Déranger pour réveiller`,`Disrupts to awaken`],Shapeshifter:[`Changer de visage pour avancer`,`Changes form to move forward`],Lover:[`Créer un lien intense`,`Seeks deep connection`],Companion:[`L'ami fidèle`,`The loyal friend`],Hedonist:[`Savourer chaque instant`,`Savors every moment`],Matchmaker:[`Réunir les bonnes personnes`,`Brings the right people together`],Romantic:[`Croire au grand amour`,`Believes in true love`],Magician:[`Transformer la réalité`,`Transforms reality`],Alchemist:[`Changer le plomb en or`,`Turns lead into gold`],Engineer:[`Résoudre et construire`,`Solves and builds`],Innovator:[`Inventer ce qui vient`,`Invents what's next`],Scientist:[`Comprendre par l'observation`,`Understands through observation`],Rebel:[`Briser les règles`,`Breaks the rules`],Activist:[`Agir pour changer le monde`,`Acts to change the world`],Gambler:[`Tout miser sur sa chance`,`Bets on the odds`],Maverick:[`Libre et hors cadre`,`Free and unconventional`],Reformer:[`Réparer le système de l'intérieur`,`Fixes the system from within`],Sage:[`Chercher et transmettre la vérité`,`Seeks and shares truth`],Detective:[`Enquêter pour trouver la vérité`,`Investigates to find the truth`],Mentor:[`Guider et faire grandir`,`Guides and grows others`],Shaman:[`Relier le visible et l'invisible`,`Bridges seen and unseen`],Translator:[`Faire passer le sens`,`Carries meaning across`],Sovereign:[`Gouverner avec dignité`,`Leads with dignity`],Ambassador:[`Créer le consensus`,`Builds bridges and consensus`],Judge:[`Équilibrer justice et compassion`,`Balances justice and compassion`],Patriarch:[`Protéger et diriger le clan`,`Protects and leads the clan`],Ruler:[`Bâtir un ordre durable`,`Builds lasting order`]};
+var ARSEC={quote:['#E26BA0','quote'],def:['#4F8EF7','bulb'],sum:['#4F8EF7','bulb'],str:['#1FB5C9','bolt'],ch:['#EF5A5F','flame'],desc:['#7C83F2','book'],ex:['#E9A93B','star'],tone:['#A27BF5','speaker'],show:['#2FB98A','layers']};
 var ATX=(function(){ var v=lsGet('di-arch-texts'); return v&&v.archetypes?v:null; })(),ATX_TRIED=false;
 function arLoadTexts(){ if(ATX_TRIED||typeof ghOn!=='function'||!ghOn()) return; ATX_TRIED=true; ghGet('archetypes/texts.json').then(function(v){ if(v&&v.archetypes){ var changed=!ATX||ATX.version!==v.version; ATX=v; lsSet('di-arch-texts',v); if(changed&&S.tab==='arch') render(); } }).catch(function(){}); }
 function arFront(a,pos,total){ var T=LT[AR.lang],F=AFAM[a.f]; var src=AIMG.get(a.n),vis;
@@ -2020,11 +2027,13 @@ function archCard(a,pos,total){ var T=LT[AR.lang],t=a[AR.lang],F=AFAM[a.f],P=AR.
   function sec(k,lbl,txt){ var c=ARSEC[k]; return el('div',{class:'ar-sec',style:'--sc:'+c[0]},el('h4',{},el('span',{class:'ar-sic'},icon(c[1],13)),lbl),[].concat(txt).map(function(x){ return el('p',{text:x}); })); }
   var B=ATX&&ATX.archetypes[a.n], body;
   function persoSec(k,lbl,txt){ return sec(k,lbl,txt); }
-  if(B) body=[AR.lang==='fr'?sec('sum',T.sum,t.d):null,
+  var tgl=ATG[a.n]?el('p',{class:'ar-tagline',text:ATG[a.n][AR.lang==='fr'?0:1]}):null;
+  var qt=B&&B.quote?el('figure',{class:'ar-quote'},el('blockquote',{text:'“'+B.quote+'”'}),el('figcaption',{text:'— '+B.author})):null;
+  if(B) body=[tgl,
       sec('str',T.str,B.strengths),sec('ch',T.chB,B.challenges),sec('ex',T.exB,B.examples),
       persoSec('tone',T.tone,t.t),persoSec('show',T.show,t.s),
-      sec('desc',T.desc,B.description)];
-  else body=[sec('def',T.def,t.d),sec('tone',T.tone,t.t),sec('show',T.show,t.s),sec('ch',T.ch,t.c),sec('ex',T.ex,a.x)];
+      qt,sec('desc',T.desc,B.description)];
+  else body=[tgl,sec('def',T.def,t.d),sec('tone',T.tone,t.t),sec('show',T.show,t.s),sec('ch',T.ch,t.c),sec('ex',T.ex,a.x)];
   var mini=el('span',{class:'ar-mini'}); mini.innerHTML=archSvg(a.f,22,2);
   var back=el('div',{class:'ar-face ar-back'},el('div',{class:'row between nowrap'},el('div',{class:'row nowrap',style:'min-width:0'},mini,el('b',{class:'ar-bname',text:a.n})),el('span',{class:'chip',text:a.fd?T.fund:famLabel(a.f)})),
     body);
@@ -2131,7 +2140,7 @@ function archRail(){ var A=S.arch,M=arStMap(),n=A.ids.length;
   rail.addEventListener('pointerup',end); rail.addEventListener('pointercancel',function(){ drag=null; lbl.classList.remove('vis'); });
   return rail; }
 
-function renderTabs(){ document.body.classList.toggle("ar-page",S.tab==="arch"); if(S.tab!=="arch") document.body.classList.remove("ar-dock-show"); var nav=document.getElementById("tabs"); var hide=S.tab==="session"||S.tab==="sprint"||S.tab==="swipe"||S.tab==="arcade"||S.tab==="brief"; nav.hidden=hide; if(hide) return; var due=S.loaded?dueIds().length:0;
+function renderTabs(){ document.body.classList.toggle("ar-page",S.tab==="arch"); document.body.classList.toggle("ar-learn",S.tab==="arch"&&AR.kind==="learn"); if(S.tab!=="arch") document.body.classList.remove("ar-dock-show"); var nav=document.getElementById("tabs"); var hide=S.tab==="session"||S.tab==="sprint"||S.tab==="swipe"||S.tab==="arcade"||S.tab==="brief"; nav.hidden=hide; if(hide) return; var due=S.loaded?dueIds().length:0;
   function tab(k,ic,label,desk){ return el("button",{id:"tab-"+k,type:"button",class:"tab"+(desk?" desk":"")+(S.tab===k?" on":""),"aria-current":S.tab===k?"page":null,onclick:function(){ if(k==="read"&&S.tab==="read") S.read.open=null; S.tab=k; S.list.open=null; render(); scrollTop(); }},icon(ic,22),el("span",{text:label}),k==="games"&&due?el("span",{class:"badge",text:String(due)}):null); }
   nav.replaceChildren(el("div",{class:"in"},el("div",{class:"brand"},el("div",{class:"brand-name",text:"Daily Idioms"}),el("div",{class:"xs muted",text:"English for brand leaders"})),
     tab("home","home","Accueil"),tab("read","book","Lire"),
