@@ -2019,7 +2019,7 @@ function archCard(a,pos,total){ var T=LT[AR.lang],t=a[AR.lang],F=AFAM[a.f],P=AR.
   var front=arFront(a,pos,total);
   function sec(k,lbl,txt){ var c=ARSEC[k]; return el('div',{class:'ar-sec',style:'--sc:'+c[0]},el('h4',{},el('span',{class:'ar-sic'},icon(c[1],13)),lbl),[].concat(txt).map(function(x){ return el('p',{text:x}); })); }
   var B=ATX&&ATX.archetypes[a.n], body;
-  function persoSec(k,lbl,txt){ var x=sec(k,lbl,txt); x.querySelector('h4').append(el('span',{class:'ar-tag',text:T.perso})); return x; }
+  function persoSec(k,lbl,txt){ return sec(k,lbl,txt); }
   if(B) body=[AR.lang==='fr'?sec('sum',T.sum,t.d):null,
       sec('str',T.str,B.strengths),sec('ch',T.chB,B.challenges),sec('ex',T.exB,B.examples),
       persoSec('tone',T.tone,t.t),persoSec('show',T.show,t.s),
