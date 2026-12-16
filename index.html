@@ -459,14 +459,14 @@ body.focus-mode .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 .ar-inner{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.75,.2,1);transform-style:preserve-3d}
 .ar-card.flipped .ar-inner{transform:rotateY(180deg)}
 .ar-face{position:absolute;inset:0;border-radius:26px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:var(--shadow)}
-.ar-front{background:radial-gradient(circle at 25% 15%,rgba(255,255,255,.25),transparent 50%),radial-gradient(circle at 85% 90%,rgba(0,0,0,.25),transparent 55%),linear-gradient(155deg,var(--fc),var(--fc2));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:28px 22px;text-align:center}
+.ar-front{background:radial-gradient(circle at 25% 15%,rgba(255,255,255,.25),transparent 50%),radial-gradient(circle at 85% 90%,rgba(0,0,0,.25),transparent 55%),linear-gradient(155deg,var(--fc),var(--fc2));color:#fff;display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:52px 22px 18px;text-align:center}
 .ar-front::before{content:'';position:absolute;inset:12px;border-radius:18px;border:1.5px solid rgba(255,255,255,.28);pointer-events:none}
-.ar-emblem{width:140px;height:140px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 2px rgba(255,255,255,.4),0 0 0 16px rgba(255,255,255,.07),0 0 0 34px rgba(255,255,255,.04)}
-.ar-name{font-family:var(--f-display);font-weight:800;font-size:clamp(2.1rem,10vw,2.9rem);letter-spacing:-.02em;line-height:1}
+.ar-emblem{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(140px,100%);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 2px rgba(255,255,255,.4),0 0 0 16px rgba(255,255,255,.07),0 0 0 34px rgba(255,255,255,.04)}
+.ar-name{font-family:var(--f-display);font-weight:800;font-size:clamp(1.8rem,8.5vw,2.6rem);letter-spacing:-.02em;line-height:1.02}
 .ar-fam{font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.9}
 .ar-badge{display:inline-flex;gap:5px;align-items:center;border-radius:999px;padding:4px 11px;font-size:.74rem;font-weight:700;background:rgba(255,255,255,.22)}
 .ar-corner{position:absolute;top:24px;left:28px;right:28px;display:flex;justify-content:space-between;font-size:.76rem;font-weight:700;letter-spacing:.06em;opacity:.85;font-variant-numeric:tabular-nums}
-.ar-hint{position:absolute;bottom:24px;left:0;right:0;font-size:.78rem;opacity:.85}
+.ar-hint{font-size:.76rem;opacity:.8;flex:none}
 .ar-back{transform:rotateY(180deg);background:var(--surface);border:1px solid var(--line-2);border-top:10px solid var(--fc);padding:18px 20px 20px;display:flex;flex-direction:column;gap:13px;overflow-y:auto;overscroll-behavior:contain}
 .ar-mini{color:var(--fc);display:inline-flex;flex:none;filter:brightness(1.35)}
 .ar-bname{font-family:var(--f-display);font-size:1.45rem;font-weight:800;letter-spacing:-.01em}
@@ -478,6 +478,14 @@ body.focus-mode .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 .ar-stamp.no{right:26px;color:var(--blood);transform:rotate(12deg)}
 .ar-act1{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ar-act1 .ar-no{color:var(--blood)}
+.ar-artbox{flex:1 1 0;min-height:0;position:relative}
+.ar-title{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px}
+.ar-stamp.save{color:#E9B341}.ar-stamp.pass{color:var(--muted)}
+.ar-saved{box-shadow:inset 0 0 0 2px #fff}
+.ar-dot i.s{background:#E9B341}.ar-dot i.p{background:var(--muted)}
+.ar-st.s{background:#fff;color:#B8860B}.ar-st.p{background:rgba(255,255,255,.55);color:#333}
+.ar-kind button{display:inline-flex;gap:6px;align-items:center;justify-content:center}
+.ar-pname{flex:1;min-width:0;font:inherit;color:var(--ink);background:var(--surface-2);border:1px solid var(--line-2);border-radius:12px;padding:11px 13px}
 .ar-act2{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
 .ar-round{width:50px;height:50px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;background:var(--surface-2);color:var(--ink)}
 .ar-round:disabled{opacity:.35}
@@ -491,7 +499,7 @@ body.focus-mode .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 .ar-tile b{font-family:var(--f-display);font-size:1.05rem}
 .ar-tile .s{font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
 .ar-st{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.75rem;font-weight:800;background:rgba(255,255,255,.18)}
-.ar-art{width:min(66%,240px);aspect-ratio:1;object-fit:cover;border-radius:20px;box-shadow:0 0 0 3px rgba(255,255,255,.35),0 18px 40px -14px rgba(0,0,0,.6);pointer-events:none;-webkit-user-drag:none;background:rgba(255,255,255,.1)}
+.ar-art{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:min(100%,280px);max-width:100%;aspect-ratio:1;width:auto;object-fit:cover;border-radius:20px;box-shadow:0 0 0 3px rgba(255,255,255,.35),0 18px 40px -14px rgba(0,0,0,.6);pointer-events:none;-webkit-user-drag:none;background:rgba(255,255,255,.1)}
 .ar-imgacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
 .ar-tile .thumb{width:100%;height:84px;object-fit:cover;border-radius:10px;pointer-events:none}
 .ar-st.k{background:#fff;color:#16884F}.ar-st.u{background:#fff;color:#C8333A}
@@ -1867,9 +1875,10 @@ var AROWS=[
 var ARCH=AROWS.map(function(r){ function sp(s){ var p=s.split('|'); return {d:p[0],t:p[1],s:p[2],c:p[3]}; } return {n:r[0],f:r[1],fd:!!r[2],fr:sp(r[3]),en:sp(r[4]),x:r[5]}; });
 var ABY=new Map(ARCH.map(function(a){ return [a.n,a]; }));
 var LT={
- fr:{title:`Archétypes`,eyebrow:`Archetypes in Branding · 60 cartes`,tap:`Touche pour retourner`,swipe:`Glisse à droite si tu connais, à gauche pour revoir. Clavier : ← → et espace.`,def:`Ce qui le définit`,tone:`Ton`,show:`Le représenter`,ch:`Point faible`,ex:`Exemples du livre`,fund:`Fondamental`,known:`Je connais`,unknown:`À revoir`,all:`Toutes`,todo:`À revoir`,fresh:`Pas vues`,cards:`Cartes`,index:`Index`,shuffle:`Mélanger`,order:`Remettre en ordre`,allFam:`Toutes les familles`,done:`Paquet terminé`,again:`Revoir celles à revoir`,restart:`Recommencer`,empty:`Aucune carte ici pour l'instant.`,flip:`Retourner`,prev:`Carte précédente`,next:`Carte suivante`,knownN:`connues`,todoN:`à revoir`,back:`Jeux`,imgAdd:`Ajouter ma photo de la carte`,imgChange:`Changer l'image`,imgDel:`Retirer l'image`,imgBulk:`Importer mes images`,imgHelp:`Choisis le fichier .zip des cartes, ou plusieurs images nommées comme l'archétype (Hero.png, Sage.png…). Les images restent sur cet appareil.`,imgWait:`Import en cours…`,imgGh:`Recharger les images depuis GitHub`,imgHelpGh:`Les images viennent de ton dépôt privé (dossier archetypes) et se chargent seules sur chaque appareil connecté. Tu peux aussi importer les tiennes.`,imgOk:`Image ajoutée`,imgErr:`Impossible d'enregistrer l'image`,imgN:`images ajoutées`,imgMiss:`fichiers non reconnus`},
- en:{title:`Archetypes`,eyebrow:`Archetypes in Branding · 60 cards`,tap:`Tap to flip`,swipe:`Swipe right if you know it, left to review. Keyboard: ← → and space.`,def:`What defines it`,tone:`Tone`,show:`How to show it`,ch:`Challenge`,ex:`Examples from the book`,fund:`Fundamental`,known:`I know it`,unknown:`Review`,all:`All`,todo:`To review`,fresh:`Not seen`,cards:`Cards`,index:`Index`,shuffle:`Shuffle`,order:`Back to order`,allFam:`All families`,done:`Deck complete`,again:`Review the ones I missed`,restart:`Start over`,empty:`No cards here yet.`,flip:`Flip`,prev:`Previous card`,next:`Next card`,knownN:`known`,todoN:`to review`,back:`Games`,imgAdd:`Add my photo of the card`,imgChange:`Change image`,imgDel:`Remove image`,imgBulk:`Import my images`,imgHelp:`Pick the cards' .zip file, or several images named after the archetype (Hero.png, Sage.png…). Images stay on this device.`,imgWait:`Importing…`,imgGh:`Reload images from GitHub`,imgHelpGh:`Images come from your private repo (archetypes folder) and load automatically on each connected device. You can also import your own.`,imgOk:`Image added`,imgErr:`Couldn't save the image`,imgN:`images added`,imgMiss:`files not recognised`}};
-var AR=(function(){ var v=lsGet('di-arch'); return (v&&typeof v==='object')?{lang:v.lang==='en'?'en':'fr',st:v.st||{}}:{lang:'fr',st:{}}; })();
+ fr:{title:`Archétypes`,eyebrow:`Archetypes in Branding · 60 cartes`,tap:`Touche pour retourner`,swipe:`Glisse à droite si tu connais, à gauche pour revoir. Clavier : ← → et espace.`,def:`Ce qui le définit`,tone:`Ton`,show:`Le représenter`,ch:`Point faible`,ex:`Exemples du livre`,fund:`Fondamental`,known:`Je connais`,unknown:`À revoir`,all:`Toutes`,todo:`À revoir`,fresh:`Pas vues`,cards:`Cartes`,index:`Index`,shuffle:`Mélanger`,order:`Remettre en ordre`,allFam:`Toutes les familles`,done:`Paquet terminé`,again:`Revoir celles à revoir`,restart:`Recommencer`,empty:`Aucune carte ici pour l'instant.`,flip:`Retourner`,prev:`Carte précédente`,next:`Carte suivante`,knownN:`connues`,todoN:`à revoir`,back:`Jeux`,imgAdd:`Ajouter ma photo de la carte`,imgChange:`Changer l'image`,imgDel:`Retirer l'image`,imgBulk:`Importer mes images`,imgHelp:`Choisis le fichier .zip des cartes, ou plusieurs images nommées comme l'archétype (Hero.png, Sage.png…). Les images restent sur cet appareil.`,imgWait:`Import en cours…`,imgGh:`Recharger les images depuis GitHub`,imgHelpGh:`Les images viennent de ton dépôt privé (dossier archetypes) et se chargent seules sur chaque appareil connecté. Tu peux aussi importer les tiennes.`,imgOk:`Image ajoutée`,imgErr:`Impossible d'enregistrer l'image`,imgN:`images ajoutées`,imgMiss:`fichiers non reconnus`,learn:`Apprendre`,proj:`Projet`,save:`Enregistrer`,savedOne:`Enregistrée`,pass:`Passer`,saved:`Enregistrées`,savedN:`enregistrées`,passedN:`passées`,swipeP:`Glisse à droite pour enregistrer, à gauche pour passer. Clavier : ← → et espace.`,newProj:`Nouveau projet`,projName:`Nom du projet (ex. DLC printemps)`,create:`Créer`,cancel:`Annuler`,delProj:`Supprimer ce projet`,delConfirm:`Oui, supprimer ce projet`,resetProj:`Remettre ce projet à zéro`,resetConfirm:`Oui, tout effacer pour ce projet`,mySaved:`Archétypes enregistrés`,noneSaved:`Aucun archétype enregistré pour l'instant.`,seeSaved:`Revoir mes enregistrées en cartes`,reviewAll:`Repasser toutes les cartes`,projHelp:`Passe les cartes et garde celles qui collent à ton projet. Tu retrouves ta sélection à la fin.`},
+ en:{title:`Archetypes`,eyebrow:`Archetypes in Branding · 60 cards`,tap:`Tap to flip`,swipe:`Swipe right if you know it, left to review. Keyboard: ← → and space.`,def:`What defines it`,tone:`Tone`,show:`How to show it`,ch:`Challenge`,ex:`Examples from the book`,fund:`Fundamental`,known:`I know it`,unknown:`Review`,all:`All`,todo:`To review`,fresh:`Not seen`,cards:`Cards`,index:`Index`,shuffle:`Shuffle`,order:`Back to order`,allFam:`All families`,done:`Deck complete`,again:`Review the ones I missed`,restart:`Start over`,empty:`No cards here yet.`,flip:`Flip`,prev:`Previous card`,next:`Next card`,knownN:`known`,todoN:`to review`,back:`Games`,imgAdd:`Add my photo of the card`,imgChange:`Change image`,imgDel:`Remove image`,imgBulk:`Import my images`,imgHelp:`Pick the cards' .zip file, or several images named after the archetype (Hero.png, Sage.png…). Images stay on this device.`,imgWait:`Importing…`,imgGh:`Reload images from GitHub`,imgHelpGh:`Images come from your private repo (archetypes folder) and load automatically on each connected device. You can also import your own.`,imgOk:`Image added`,imgErr:`Couldn't save the image`,imgN:`images added`,imgMiss:`files not recognised`,learn:`Learn`,proj:`Project`,save:`Save`,savedOne:`Saved`,pass:`Skip`,saved:`Saved`,savedN:`saved`,passedN:`skipped`,swipeP:`Swipe right to save, left to skip. Keyboard: ← → and space.`,newProj:`New project`,projName:`Project name (e.g. spring DLC)`,create:`Create`,cancel:`Cancel`,delProj:`Delete this project`,delConfirm:`Yes, delete this project`,resetProj:`Reset this project`,resetConfirm:`Yes, clear this project`,mySaved:`Saved archetypes`,noneSaved:`No archetype saved yet.`,seeSaved:`Review my saved cards`,reviewAll:`Go through all cards again`,projHelp:`Go through the cards and keep the ones that fit your project. Your selection is waiting at the end.`}};
+var AR=(function(){ var v=lsGet('di-arch'); v=(v&&typeof v==='object')?v:{}; var o={lang:v.lang==='en'?'en':'fr',st:v.st||{},kind:v.kind==='proj'?'proj':'learn',projects:Array.isArray(v.projects)?v.projects.filter(function(p){ return p&&p.id; }):[],cur:v.cur||null};
+  if(!o.projects.length) o.projects=[{id:'p1',name:o.lang==='fr'?'Mon projet':'My project',st:{}}]; o.projects.forEach(function(p){ p.st=p.st||{}; }); if(!o.projects.some(function(p){ return p.id===o.cur; })) o.cur=o.projects[0].id; return o; })();
 function arSave(){ lsSet('di-arch',AR); }
 var AIMG=new Map(),AIMG_LOADED=false,AIMG_LOADING=false;
 function arDb(){ return new Promise(function(res,rej){ try{ var r=indexedDB.open('di-arch',1); r.onupgradeneeded=function(){ r.result.createObjectStore('img'); }; r.onsuccess=function(){ res(r.result); }; r.onerror=function(){ rej(r.error); }; }catch(e){ rej(e); } }); }
@@ -1899,23 +1908,25 @@ function arPickMany(){ arFiles(true,async function(raw){ var ok=0,miss=[]; var i
     if(!name){ miss.push(fs[i].name); continue; } try{ await arPutImg(name,await arShrink(fs[i].blob)); ok++; }catch(e){ miss.push(fs[i].name); } }
   render(); toast(ok+' '+LT[AR.lang].imgN+(miss.length?' · '+miss.length+' '+LT[AR.lang].imgMiss:'')); }); }
 function stopP(e){ e.stopPropagation(); }
-S.arch={i:0,flip:false,fam:'all',mode:'all',view:'cards',shuffled:false,ids:null,busy:false};
-function archBuild(){ var A=S.arch; var ids=ARCH.filter(function(a){ if(A.fam!=='all'&&a.f!==A.fam) return false; var s=AR.st[a.n]; if(A.mode==='todo') return s==='u'; if(A.mode==='fresh') return !s; return true; }).map(function(a){ return a.n; });
+S.arch={i:0,flip:false,fam:'all',mode:'all',view:'cards',shuffled:false,ids:null,busy:false,creating:false,confirmDel:false,confirmReset:false};
+function arProj(){ return AR.projects.find(function(p){ return p.id===AR.cur; })||AR.projects[0]; }
+function arStMap(){ return AR.kind==='proj'?arProj().st:AR.st; }
+function archBuild(){ var A=S.arch,M=arStMap(); var ids=ARCH.filter(function(a){ if(A.fam!=='all'&&a.f!==A.fam) return false; var s=M[a.n]; if(A.mode==='todo') return s==='u'; if(A.mode==='saved') return s==='s'; if(A.mode==='fresh') return !s; return true; }).map(function(a){ return a.n; });
   if(A.shuffled) ids=shuffle(ids); A.ids=ids; A.i=0; A.flip=false; A.busy=false; }
-function archCount(v){ return ARCH.filter(function(a){ return v?AR.st[a.n]===v:!AR.st[a.n]; }).length; }
+function archCount(v){ var M=arStMap(); return ARCH.filter(function(a){ return v?M[a.n]===v:!M[a.n]; }).length; }
 function archSvg(f,size,sw){ return `<svg width='${size}' height='${size}' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='${sw||1.6}' stroke-linecap='round' stroke-linejoin='round'>${AFAM[f].ic}</svg>`; }
 function famStyle(f){ return '--fc:'+AFAM[f].c+';--fc2:'+AFAM[f].c2; }
 function famLabel(f){ return AR.lang==='fr'?'Famille '+AFAM[f].n:AFAM[f].n+' family'; }
 function openArch(){ S.tab='arch'; render(); scrollTop(); }
-function archEntry(){ var k=archCount('k'); var ic=el('span',{class:'ic3'}); ['hero','sage','lover'].forEach(function(f){ var s=el('span',{}); s.innerHTML=archSvg(f,18,2); ic.append(s); });
-  return el('button',{class:'ar-entry',id:'btn-arch',type:'button',onclick:openArch},ic,el('span',{style:'min-width:0'},el('b',{text:'Archétypes de marque'}),el('small',{text:'60 cartes à retourner et trier · '+k+' connues'}))); }
+function archEntry(){ var k=ARCH.filter(function(a){ return AR.st[a.n]==='k'; }).length; var ic=el('span',{class:'ic3'}); ['hero','sage','lover'].forEach(function(f){ var s=el('span',{}); s.innerHTML=archSvg(f,18,2); ic.append(s); });
+  return el('button',{class:'ar-entry',id:'btn-arch',type:'button',onclick:openArch},ic,el('span',{style:'min-width:0'},el('b',{text:'Archétypes de marque'}),el('small',{text:'60 cartes · apprendre ou choisir pour un projet · '+k+' connues'}))); }
 function archCenter(){ setTimeout(function(){ var d=document.querySelector('.ar-dot.on'); if(d&&d.scrollIntoView){ try{ d.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'}); }catch(e){} } },40); }
 function archGo(i){ var A=S.arch; A.i=Math.max(0,Math.min(i,A.ids.length)); A.flip=false; A.busy=false; render(); archCenter(); }
 function archFlip(){ var A=S.arch; A.flip=!A.flip; var c=document.getElementById('ar-card'); if(c) c.classList.toggle('flipped',A.flip); }
-function archMark(v){ var A=S.arch; var id=A.ids[A.i]; if(!id) return; AR.st[id]=v; arSave(); A.i++; A.flip=false; A.busy=false; render(); archCenter();
-  if(A.i>=A.ids.length&&archCount('k')===ARCH.length) setTimeout(confetti,60); }
-function archSwipe(v){ var A=S.arch; if(A.busy||!A.ids||!A.ids[A.i]) return; A.busy=true; var c=document.getElementById('ar-card'); try{ sfx(v==='k'?'ok':'no'); }catch(e){}
-  if(c){ c.classList.add('anim'); c.style.transform='translateX('+((v==='k'?1:-1)*(innerWidth+200))+'px) rotate('+(v==='k'?22:-22)+'deg)'; var s=c.querySelector('.ar-stamp.'+(v==='k'?'yes':'no')); if(s) s.style.opacity=1; }
+function archMark(v){ var A=S.arch; var id=A.ids[A.i]; if(!id) return; var M=arStMap(); M[id]=AR.kind==='proj'?(v==='pos'?'s':'p'):(v==='pos'?'k':'u'); arSave(); A.i++; A.flip=false; A.busy=false; render(); archCenter();
+  if(AR.kind==='learn'&&A.i>=A.ids.length&&archCount('k')===ARCH.length) setTimeout(confetti,60); }
+function archSwipe(v){ var A=S.arch; if(A.busy||!A.ids||!A.ids[A.i]) return; A.busy=true; var c=document.getElementById('ar-card'); try{ sfx(v==='pos'?'ok':'no'); }catch(e){}
+  if(c){ c.classList.add('anim'); c.style.transform='translateX('+((v==='pos'?1:-1)*(innerWidth+200))+'px) rotate('+(v==='pos'?22:-22)+'deg)'; var s=c.querySelector('.ar-stamp.'+(v==='pos'?'yes':'no')); if(s) s.style.opacity=1; }
   setTimeout(function(){ archMark(v); },c?240:0); }
 var ADRAG=null;
 function arStamps(c,dx){ var y=c.querySelector('.ar-stamp.yes'),n=c.querySelector('.ar-stamp.no'); if(y) y.style.opacity=Math.max(0,Math.min(1,dx/100)); if(n) n.style.opacity=Math.max(0,Math.min(1,-dx/100)); }
@@ -1925,15 +1936,17 @@ function arMove(e){ var d=ADRAG; if(!d||d.dead||e.pointerId!==d.id) return; var 
   e.preventDefault(); d.dx=dx; d.c.style.transform='translateX('+dx+'px) rotate('+(dx/16)+'deg)'; arStamps(d.c,dx); }
 function arReset(c){ c.classList.add('anim'); c.style.transform=''; arStamps(c,0); }
 function arUp(e){ var d=ADRAG; if(!d||e.pointerId!==d.id) return; ADRAG=null; if(d.dead) return; if(!d.moved){ archFlip(); return; }
-  if(Math.abs(d.dx)>90) archSwipe(d.dx>0?'k':'u'); else arReset(d.c); }
+  if(Math.abs(d.dx)>90) archSwipe(d.dx>0?'pos':'neg'); else arReset(d.c); }
 function arCancel(){ var d=ADRAG; ADRAG=null; if(d&&d.c) arReset(d.c); }
 function archKey(e,tg){ var A=S.arch; if(A.view!=='cards'||!A.ids||A.i>=A.ids.length) return; if(tg==='BUTTON'&&(e.key===' '||e.key==='Enter')) return;
-  if(e.key==='ArrowRight'){ e.preventDefault(); archSwipe('k'); } else if(e.key==='ArrowLeft'){ e.preventDefault(); archSwipe('u'); } else if(e.key===' '||e.key==='Enter'){ e.preventDefault(); archFlip(); } }
-function archCard(a,pos,total){ var T=LT[AR.lang],t=a[AR.lang],F=AFAM[a.f];
-  var emb=el('div',{class:'ar-emblem'}); emb.innerHTML=archSvg(a.f,66);
-  var src=AIMG.get(a.n);
-  var front=el('div',{class:'ar-face ar-front'},el('div',{class:'ar-corner'},el('span',{text:pos+' / '+total}),el('span',{text:F.n.toUpperCase()})),src?el('img',{class:'ar-art',src:src,alt:'',draggable:'false'}):emb,
-    el('div',{class:'stack-s',style:'align-items:center;gap:10px'},el('div',{class:'ar-name',text:a.n}),el('div',{class:'ar-fam',text:famLabel(a.f)}),a.fd?el('span',{class:'ar-badge'},icon('star',12),T.fund):null),
+  if(e.key==='ArrowRight'){ e.preventDefault(); archSwipe('pos'); } else if(e.key==='ArrowLeft'){ e.preventDefault(); archSwipe('neg'); } else if(e.key===' '||e.key==='Enter'){ e.preventDefault(); archFlip(); } }
+function arMark(s){ return s==='k'?'✓':s==='u'?'✕':s==='s'?'★':s==='p'?'–':''; }
+function archCard(a,pos,total){ var T=LT[AR.lang],t=a[AR.lang],F=AFAM[a.f],P=AR.kind==='proj';
+  var src=AIMG.get(a.n); var vis;
+  if(src) vis=el('img',{class:'ar-art',src:src,alt:'',draggable:'false'}); else { vis=el('div',{class:'ar-emblem'}); vis.innerHTML=archSvg(a.f,66); }
+  var front=el('div',{class:'ar-face ar-front'},el('div',{class:'ar-corner'},el('span',{text:pos+' / '+total}),el('span',{text:F.n.toUpperCase()})),
+    el('div',{class:'ar-artbox'},vis),
+    el('div',{class:'ar-title'},el('div',{class:'ar-name',text:a.n}),el('div',{class:'ar-fam',text:famLabel(a.f)+(a.fd?' · '+T.fund:'')})),
     el('div',{class:'ar-hint',text:T.tap}));
   function sec(lbl,txt){ return el('div',{class:'ar-sec'},el('h4',{text:lbl}),el('p',{text:txt})); }
   var mini=el('span',{class:'ar-mini'}); mini.innerHTML=archSvg(a.f,22,2);
@@ -1943,35 +1956,59 @@ function archCard(a,pos,total){ var T=LT[AR.lang],t=a[AR.lang],F=AFAM[a.f];
       src?el('button',{class:'iconbtn',type:'button',onpointerdown:stopP,onpointerup:stopP,onclick:function(e){ e.stopPropagation(); arPutImg(a.n,null).then(render); }},icon('trash',14),T.imgDel):null));
   return el('div',{class:'ar-card'+(S.arch.flip?' flipped':''),id:'ar-card',style:famStyle(a.f),role:'button',tabindex:'0','aria-label':a.n+' · '+T.flip,
     onpointerdown:arDown,onpointermove:arMove,onpointerup:arUp,onpointercancel:arCancel},
-    el('span',{class:'ar-stamp yes',text:T.known}),el('span',{class:'ar-stamp no',text:T.unknown}),el('div',{class:'ar-inner'},front,back)); }
-function viewArch(){ var A=S.arch,T=LT[AR.lang]; if(!A.ids) archBuild(); arLoadImgs(); var k=archCount('k'),u=archCount('u'),fr=archCount(null);
+    el('span',{class:'ar-stamp yes'+(P?' save':''),text:P?T.save:T.known}),el('span',{class:'ar-stamp no'+(P?' pass':''),text:P?T.pass:T.unknown}),el('div',{class:'ar-inner'},front,back)); }
+function arTile(id,i,onclick){ var a=ABY.get(id),s=arStMap()[id],T=LT[AR.lang]; var ico=el('span',{}); ico.innerHTML=archSvg(a.f,24,1.8);
+  return el('button',{class:'ar-tile',type:'button',style:famStyle(a.f),onclick:onclick},el('div',{class:'row between nowrap'},ico,el('span',{class:'ar-st'+(s?' '+s:''),text:arMark(s)})),AIMG.get(id)?el('img',{class:'thumb',src:AIMG.get(id),alt:''}):null,el('b',{text:a.n}),el('span',{class:'s',text:a.fd?T.fund:AFAM[a.f].n})); }
+function arNewProj(name){ var n=(name||'').trim()||((AR.lang==='fr'?'Projet ':'Project ')+(AR.projects.length+1)); var p={id:'p'+Date.now().toString(36),name:n.slice(0,40),st:{}}; AR.projects.push(p); AR.cur=p.id; AR.kind='proj'; S.arch.mode='all'; S.arch.creating=false; arSave(); archBuild(); render(); }
+function projBar(){ var A=S.arch,T=LT[AR.lang],cur=arProj();
+  var chips=el('div',{class:'ar-fams'},AR.projects.map(function(p){ var n=Object.keys(p.st).filter(function(k){ return p.st[k]==='s'; }).length;
+      return el('button',{type:'button',class:'fchip'+(p.id===cur.id?' on':''),onclick:function(){ AR.cur=p.id; A.mode='all'; A.confirmDel=false; A.confirmReset=false; arSave(); archBuild(); render(); }},p.name,el('span',{class:'cnt',text:String(n)})); }),
+    el('button',{type:'button',class:'fchip',onclick:function(){ A.creating=!A.creating; render(); setTimeout(function(){ var i=document.getElementById('ar-pname'); if(i) i.focus(); },30); }},icon('plus',14),T.newProj));
+  if(!A.creating) return chips;
+  var inp=el('input',{class:'ar-pname',id:'ar-pname',type:'text',maxlength:'40',placeholder:T.projName,onkeydown:function(e){ if(e.key==='Enter'){ e.preventDefault(); arNewProj(inp.value); } }});
+  return el('div',{class:'stack-s'},chips,el('div',{class:'row nowrap'},inp,el('button',{class:'btn',type:'button',style:'width:auto',onclick:function(){ arNewProj(inp.value); }},T.create),el('button',{class:'btn ghost',type:'button',style:'width:auto',onclick:function(){ A.creating=false; render(); }},T.cancel))); }
+function projEnd(){ var A=S.arch,T=LT[AR.lang],p=arProj(); var saved=ARCH.filter(function(a){ return p.st[a.n]==='s'; }).map(function(a){ return a.n; });
+  return el('div',{class:'card stack'},el('span',{class:'eyebrow',text:p.name}),el('h2',{text:T.mySaved+' ('+saved.length+')'}),
+    saved.length?el('div',{class:'ar-grid'},saved.map(function(id){ return arTile(id,0,function(){ A.mode='saved'; archBuild(); A.view='cards'; archGo(A.ids.indexOf(id)); }); })):el('p',{class:'muted',text:T.noneSaved}),
+    saved.length?el('button',{class:'btn',type:'button',onclick:function(){ A.mode='saved'; A.fam='all'; archBuild(); render(); }},icon('star',18),T.seeSaved):null,
+    el('button',{class:'btn ghost',type:'button',onclick:function(){ A.mode='all'; archBuild(); render(); }},icon('replay',18),T.reviewAll),
+    A.confirmReset?el('button',{class:'btn ghost ar-no',type:'button',onclick:function(){ p.st={}; A.confirmReset=false; arSave(); A.mode='all'; archBuild(); render(); }},T.resetConfirm)
+      :el('button',{class:'linkbtn',type:'button',onclick:function(){ A.confirmReset=true; render(); }},T.resetProj),
+    A.confirmDel?el('button',{class:'btn ghost ar-no',type:'button',onclick:function(){ AR.projects=AR.projects.filter(function(x){ return x.id!==p.id; }); if(!AR.projects.length) AR.projects=[{id:'p1',name:AR.lang==='fr'?'Mon projet':'My project',st:{}}]; AR.cur=AR.projects[0].id; A.confirmDel=false; arSave(); archBuild(); render(); }},T.delConfirm)
+      :el('button',{class:'linkbtn',type:'button',onclick:function(){ A.confirmDel=true; render(); }},T.delProj)); }
+function viewArch(){ var A=S.arch,T=LT[AR.lang],P=AR.kind==='proj'; if(!A.ids) archBuild(); arLoadImgs();
   var langSeg=el('div',{class:'seg compact',role:'group','aria-label':'Langue'},[['fr','FR'],['en','EN']].map(function(x){ return el('button',{type:'button',class:AR.lang===x[0]?'on':'','aria-pressed':AR.lang===x[0]?'true':'false',onclick:function(){ AR.lang=x[0]; arSave(); render(); archCenter(); }},x[1]); }));
   var head=el('div',{class:'stack-s page-head'},el('button',{class:'iconbtn',type:'button',style:'align-self:flex-start',onclick:function(){ S.tab='games'; render(); scrollTop(); }},icon('back',16),T.back),
     el('div',{class:'row between end nowrap'},el('div',{class:'stack-s'},el('span',{class:'eyebrow',text:T.eyebrow}),el('h1',{text:T.title})),langSeg));
+  var kindSeg=el('div',{class:'seg ar-kind',role:'group'},[['learn',T.learn],['proj',T.proj]].map(function(x){ return el('button',{type:'button',class:AR.kind===x[0]?'on':'','aria-pressed':AR.kind===x[0]?'true':'false',onclick:function(){ if(AR.kind===x[0]) return; AR.kind=x[0]; A.mode='all'; A.confirmDel=false; A.confirmReset=false; arSave(); archBuild(); render(); archCenter(); }},icon(x[0]==='proj'?'star':'check',15),x[1]); }));
   function setMode(m){ A.mode=m; archBuild(); render(); }
   var fams=el('div',{class:'ar-fams'},[el('button',{type:'button',class:'fchip'+(A.fam==='all'?' on':''),onclick:function(){ A.fam='all'; archBuild(); render(); }},T.allFam)].concat(Object.keys(AFAM).map(function(f){ return el('button',{type:'button',class:'fchip'+(A.fam===f?' on':''),style:famStyle(f),onclick:function(){ A.fam=f; archBuild(); render(); }},el('i'),AFAM[f].n); })));
-  var modes=el('div',{class:'seg',role:'group'},[['all',T.all,ARCH.length],['todo',T.todo,u],['fresh',T.fresh,fr]].map(function(x){ return el('button',{type:'button',class:A.mode===x[0]?'on':'','aria-pressed':A.mode===x[0]?'true':'false',onclick:function(){ setMode(x[0]); }},x[1],el('span',{class:'cnt',text:String(x[2])})); }));
+  var pos=archCount(P?'s':'k'),neg=archCount(P?'p':'u'),fr=archCount(null);
+  var modeList=P?[['all',T.all,ARCH.length],['saved',T.saved,pos],['fresh',T.fresh,fr]]:[['all',T.all,ARCH.length],['todo',T.todo,neg],['fresh',T.fresh,fr]];
+  var modes=el('div',{class:'seg',role:'group'},modeList.map(function(x){ return el('button',{type:'button',class:A.mode===x[0]?'on':'','aria-pressed':A.mode===x[0]?'true':'false',onclick:function(){ setMode(x[0]); }},x[1],el('span',{class:'cnt',text:String(x[2])})); }));
   var tools=el('div',{class:'row between nowrap'},el('div',{class:'seg compact',role:'group'},[['cards',T.cards],['index',T.index]].map(function(x){ return el('button',{type:'button',class:A.view===x[0]?'on':'',onclick:function(){ A.view=x[0]; render(); if(x[0]==='cards') archCenter(); }},x[1]); })),
-    el('span',{class:'small muted'},el('b',{class:'good-t',text:k+' '+T.knownN}),' · ',el('b',{class:'bad-t',text:u+' '+T.todoN})),
+    el('span',{class:'small muted'},el('b',{class:P?'':'good-t',style:P?'color:#E9B341':null,text:pos+' '+(P?T.savedN:T.knownN)}),' · ',el('b',{class:P?'muted':'bad-t',text:neg+' '+(P?T.passedN:T.todoN)})),
     el('button',{class:'iconbtn'+(A.shuffled?' on':''),type:'button','aria-label':A.shuffled?T.order:T.shuffle,title:A.shuffled?T.order:T.shuffle,'aria-pressed':A.shuffled?'true':'false',style:A.shuffled?'background:var(--ink);color:var(--bg)':null,onclick:function(){ A.shuffled=!A.shuffled; archBuild(); render(); }},icon('shuffle',16)));
-  var top=[head,fams,modes,tools];
-  if(A.view==='index'){ var grid=el('div',{class:'ar-grid'},A.ids.map(function(id,i){ var a=ABY.get(id),s=AR.st[id]; var ico=el('span',{}); ico.innerHTML=archSvg(a.f,24,1.8);
-      return el('button',{class:'ar-tile',type:'button',style:famStyle(a.f),onclick:function(){ A.view='cards'; archGo(i); }},el('div',{class:'row between nowrap'},ico,el('span',{class:'ar-st'+(s==='k'?' k':s==='u'?' u':''),text:s==='k'?'✓':s==='u'?'✕':''})),AIMG.get(id)?el('img',{class:'thumb',src:AIMG.get(id),alt:''}):null,el('b',{text:a.n}),el('span',{class:'s',text:a.fd?T.fund:AFAM[a.f].n})); }));
+  var top=[head,kindSeg,P?projBar():null,P?el('p',{class:'xs muted',text:T.projHelp}):null,fams,modes,tools];
+  if(A.view==='index'){ var grid=el('div',{class:'ar-grid'},A.ids.map(function(id,i){ return arTile(id,i,function(){ A.view='cards'; archGo(i); }); }));
     var bulk=el('div',{class:'card stack-s'},ghOn()?el('button',{class:'btn sec',type:'button',disabled:AR_GH_BUSY,onclick:function(){ arGhSync(true); }},icon('sync',18),T.imgGh+' ('+AIMG.size+'/60)'):null,
       el('button',{class:'btn ghost',type:'button',onclick:arPickMany},icon('import',18),T.imgBulk+(ghOn()?'':' ('+AIMG.size+'/60)')),el('p',{class:'xs muted',text:ghOn()?T.imgHelpGh:T.imgHelp}));
-    return el('div',{class:'stack ar-wrap'},top,bulk,A.ids.length?grid:el('p',{class:'muted',text:T.empty})); }
-  if(!A.ids.length) return el('div',{class:'stack ar-wrap'},top,el('div',{class:'card stack-s'},el('p',{class:'muted',text:T.empty}),el('button',{class:'btn ghost',type:'button',onclick:function(){ A.mode='all'; A.fam='all'; archBuild(); render(); }},T.restart)));
-  if(A.i>=A.ids.length) return el('div',{class:'stack ar-wrap'},top,el('div',{class:'card stack'},el('span',{class:'eyebrow',text:T.done}),el('h2',{text:k+' / '+ARCH.length+' '+T.knownN}),
-    u?el('button',{class:'btn',type:'button',onclick:function(){ A.mode='todo'; archBuild(); render(); }},icon('replay',18),T.again+' ('+u+')'):null,
-    el('button',{class:'btn ghost',type:'button',onclick:function(){ archBuild(); render(); }},T.restart)));
+    return el('div',{class:'stack ar-wrap'},top,A.ids.length?grid:el('p',{class:'muted',text:T.empty}),bulk); }
+  if(!A.ids.length) return el('div',{class:'stack ar-wrap'},top,P&&A.mode==='all'?projEnd():el('div',{class:'card stack-s'},el('p',{class:'muted',text:T.empty}),el('button',{class:'btn ghost',type:'button',onclick:function(){ A.mode='all'; A.fam='all'; archBuild(); render(); }},T.restart)));
+  if(A.i>=A.ids.length){ if(P) return el('div',{class:'stack ar-wrap'},top,projEnd());
+    return el('div',{class:'stack ar-wrap'},top,el('div',{class:'card stack'},el('span',{class:'eyebrow',text:T.done}),el('h2',{text:pos+' / '+ARCH.length+' '+T.knownN}),
+      neg?el('button',{class:'btn',type:'button',onclick:function(){ A.mode='todo'; archBuild(); render(); }},icon('replay',18),T.again+' ('+neg+')'):null,
+      el('button',{class:'btn ghost',type:'button',onclick:function(){ archBuild(); render(); }},T.restart))); }
   var a=ABY.get(A.ids[A.i]); var nx=A.ids[A.i+1];
   var stage=el('div',{class:'ar-stage'},nx?el('div',{class:'ar-under',style:famStyle(ABY.get(nx).f)}):null,archCard(a,A.i+1,A.ids.length));
-  var act1=el('div',{class:'ar-act1'},el('button',{class:'btn ghost ar-no',type:'button',onclick:function(){ archSwipe('u'); }},icon('x',18),T.unknown),el('button',{class:'btn',type:'button',onclick:function(){ archSwipe('k'); }},icon('check',18),T.known));
+  var cs=arStMap()[a.n];
+  var act1=el('div',{class:'ar-act1'},el('button',{class:'btn ghost'+(P?'':' ar-no'),type:'button',onclick:function(){ archSwipe('neg'); }},icon(P?'next':'x',18),P?T.pass:T.unknown),
+    el('button',{class:'btn'+(P&&cs==='s'?' ar-saved':''),type:'button',onclick:function(){ archSwipe('pos'); }},icon(P?'star':'check',18),P?(cs==='s'?T.savedOne:T.save):T.known));
   var act2=el('div',{class:'ar-act2'},el('button',{class:'ar-round',type:'button','aria-label':T.prev,disabled:A.i===0,onclick:function(){ archGo(A.i-1); }},icon('back',22)),
     el('button',{class:'btn sec',type:'button',onclick:archFlip},icon('replay',18),T.flip),
     el('button',{class:'ar-round',type:'button','aria-label':T.next,onclick:function(){ archGo(A.i+1); }},icon('next',22)));
-  var strip=el('div',{class:'ar-strip'},A.ids.map(function(id,i){ var s=AR.st[id]; return el('button',{class:'ar-dot'+(i===A.i?' on':''),type:'button',onclick:function(){ archGo(i); }},el('i',{class:s==='k'?'k':s==='u'?'u':''}),id); }));
-  return el('div',{class:'stack ar-wrap'},top,stage,act1,act2,el('p',{class:'xs muted',style:'text-align:center',text:T.swipe}),strip); }
+  var strip=el('div',{class:'ar-strip'},A.ids.map(function(id,i){ var s=arStMap()[id]; return el('button',{class:'ar-dot'+(i===A.i?' on':''),type:'button',onclick:function(){ archGo(i); }},el('i',{class:s||''}),id); }));
+  return el('div',{class:'stack ar-wrap'},top,stage,act1,act2,el('p',{class:'xs muted',style:'text-align:center',text:P?T.swipeP:T.swipe}),strip); }
 
 function renderTabs(){ var nav=document.getElementById("tabs"); var hide=S.tab==="session"||S.tab==="sprint"||S.tab==="swipe"||S.tab==="arcade"||S.tab==="brief"; nav.hidden=hide; if(hide) return; var due=S.loaded?dueIds().length:0;
   function tab(k,ic,label,desk){ return el("button",{id:"tab-"+k,type:"button",class:"tab"+(desk?" desk":"")+(S.tab===k?" on":""),"aria-current":S.tab===k?"page":null,onclick:function(){ if(k==="read"&&S.tab==="read") S.read.open=null; S.tab=k; S.list.open=null; render(); scrollTop(); }},icon(ic,22),el("span",{text:label}),k==="games"&&due?el("span",{class:"badge",text:String(due)}):null); }
