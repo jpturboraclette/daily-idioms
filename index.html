@@ -2114,7 +2114,7 @@ function viewArch(){ var A=S.arch,T=LT[AR.lang],P=AR.kind==='proj'; if(!A.ids) a
   var cs=arStMap()[a.n];
   var act1=el('div',{class:'ar-act1'},el('button',{class:'btn ghost'+(P?'':' ar-no'),type:'button',onclick:function(){ archSwipe('neg'); }},icon(P?'next':'x',18),P?T.pass:T.unknown),
     el('button',{class:'btn'+(P&&cs==='s'?' ar-saved':''),type:'button',onclick:function(){ archSwipe('pos'); }},icon(P?'star':'check',18),P?(cs==='s'?T.savedOne:T.save):T.known));
-  return el('div',{class:'stack ar-wrap ar-tight'},top,archRail(),stage,P?null:act1); }
+  return el('div',{class:'stack ar-wrap ar-tight'},top,archRail(),stage); }
 function archRail(){ var A=S.arch,M=arStMap(),n=A.ids.length;
   var lbl=el('div',{class:'ar-rail-lbl',id:'ar-rail-lbl'});
   var segs=A.ids.map(function(id,i){ var a=ABY.get(id),st=M[id]; var c='ar-seg'+(st==='k'||st==='s'?' pos':st==='u'||st==='p'?' neg':'')+(i===A.i?' on':'');
