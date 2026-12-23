@@ -1,6 +1,6 @@
 // Cache hors-ligne du code de l'app uniquement : les mots, fiches et la progression viennent du dépôt privé (API GitHub), jamais mis en cache ici.
 // Les images des cartes (cache « mv-img-… ») sont gérées par la page et conservées entre les versions.
-const CACHE="daily-idioms-v46";
+const CACHE="daily-idioms-v47";
 const ASSETS=["./","./index.html","./manifest.webmanifest","./icon-180.png","./icon-192.png","./icon-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("daily-idioms-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
